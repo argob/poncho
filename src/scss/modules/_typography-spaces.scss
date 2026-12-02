@@ -12,9 +12,17 @@ $typeSpaces: (
     ("hair-space", calc(1em / 24))
 );
 
+%type-space-base {
+    display: inline-block;
+    white-space: nowrap;
+    overflow: clip;
+    vertical-align: baseline;
+    background: transparent;
+}
+
 @each $name, $value in $typeSpaces {
     .#{$name} {
-        width: #{$value} !important;
-        display: inline-block;
+        @extend %type-space-base;
+        width: $value;
     }
 }
