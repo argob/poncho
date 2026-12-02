@@ -16557,39 +16557,40 @@ ul.colores li:hover {
  * Generador de espacios tipográficos
  * ([nombre], [valor]) 
  */
-.en-space {
-  width: 0.5em !important;
+.hair-space, .thin-space, .sixth-space, .quarter-space, .third-space, .em-space, .en-space {
   display: inline-block;
+  white-space: nowrap;
+  overflow: clip;
+  vertical-align: baseline;
+  background: transparent;
+}
+
+.en-space {
+  width: 0.5em;
 }
 
 .em-space {
-  width: 1em !important;
-  display: inline-block;
+  width: 1em;
 }
 
 .third-space {
-  width: 0.3333333333em !important;
-  display: inline-block;
+  width: 0.3333333333em;
 }
 
 .quarter-space {
-  width: 0.25em !important;
-  display: inline-block;
+  width: 0.25em;
 }
 
 .sixth-space {
-  width: 0.1666666667em !important;
-  display: inline-block;
+  width: 0.1666666667em;
 }
 
 .thin-space {
-  width: 0.125em !important;
-  display: inline-block;
+  width: 0.125em;
 }
 
 .hair-space {
-  width: 0.0416666667em !important;
-  display: inline-block;
+  width: 0.0416666667em;
 }
 
 .br {
