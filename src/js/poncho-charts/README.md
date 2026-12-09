@@ -37,6 +37,8 @@ ponchoChart({
 | `Mixed` | Mixto: barras + línea con doble eje Y |
 | `Pie` | Torta |
 | `HeatMap` | Mapa de calor (ApexCharts) |
+| TreeMap | Mapa de Arbol (ApexCharts) |
+| MixedStacked | Mixto: stacked bar + linea con doble eje Y |
 
 ## Opciones
 
