@@ -5007,6 +5007,8 @@ function ponchoChart(opt) {
             "Stacked Bar": "bar",
             Mixed: "mixed",
             HeatMap: "heatmap",
+            TreeMap: "treemap",
+            MixedStacked: "mixedStacked",
             default: ""
         };
         return (options[tipo] || options["default"]);
@@ -5098,7 +5100,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }]
                 }
             }
@@ -5149,7 +5157,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }]
                 }
             }
@@ -5200,7 +5214,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     xAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }]
                 }
             }
@@ -5242,7 +5262,13 @@ function ponchoChart(opt) {
                 maintainAspectRatio: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }],
                 },
             }
@@ -5285,7 +5311,13 @@ function ponchoChart(opt) {
                 maintainAspectRatio: true,
                 scales: {
                     xAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }],
                 },
             }
@@ -5326,7 +5358,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero },
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        },
                         stacked: true,
                     }],
                     xAxes: [{ stacked: true }],
@@ -5405,7 +5443,7 @@ function ponchoChart(opt) {
                                     if (indice == 1 || indice == 2) {
                                         text = "%";
                                     }
-                                    return value + text;
+                                    return value.toLocaleString("es-AR") + text;
                                 }
                             },
                             scaleLabel: {
@@ -5425,7 +5463,7 @@ function ponchoChart(opt) {
                                     if (indice == 0 || indice == 2) {
                                         text = "%";
                                     }
-                                    return value + text;
+                                    return value.toLocaleString("es-AR") + text;
                                 }
                             },
                             scaleLabel: {
@@ -5523,6 +5561,198 @@ function ponchoChart(opt) {
         );
         for (let i = 0; i < collection.length; i++) {
             collection[i].style.display = "none";
+        }
+    }
+
+    /**
+     * Renderiza un mapa de arbol (treemap) con ApexCharts.
+     *
+     * @param {Array}   datos            Series de ApexCharts.
+     * @param {string}  idGrafico        ID del elemento contenedor.
+     */
+    function graficoTreeMap(datos, idGrafico) {
+        const $grafica = document.getElementById(idGrafico);
+
+        var options = {
+          series: [
+            {
+                data: datos,
+            }
+          ],
+          legend: {
+            show: false,
+          },
+          chart: {
+            height: 650,
+            type: "treemap",
+          },
+        };
+
+        var chart = new ApexCharts($grafica, options);
+        chart.render();
+
+        const collection = document.getElementsByClassName(
+            "apexcharts-toolbar"
+        );
+        for (let i = 0; i < collection.length; i++) {
+            collection[i].style.display = "none";
+        }
+    }
+
+     /**
+     * Renderiza un grafico mixed stacked, combina stacked bar con line, con Chart.js.
+     *
+     * @param {Array}   datos            Datasets de Chart.js con yAxisID.
+     * @param {string}  idGrafico        ID del elemento contenedor.
+     * @param {Array}   etiquetas        Etiquetas del eje X.
+     * @param {string}  porcentajeEje    indica el o los ejes y que llevan porcentaje.
+     * @param {string}  ejeYderecho      indica si el eje y derecho se muestra o no.
+     */
+    function graficoMixedStacked(datos, idGrafico, etiquetas, porcentajeEje, ejeYderecho){
+        var barChartData = {
+            datasets: datos
+        };
+
+        var indexPorcentaje = 0;
+        if (porcentajeEje !== undefined && porcentajeEje.length > 0){
+            indexPorcentaje = porcentajeEje.split('-')[1].substring(1);
+            indexPorcentaje = indexPorcentaje - 1;
+        }
+
+        if (ejeYderecho !== undefined && ejeYderecho === 'si'){
+            const chart = new Chart(document.getElementById(idGrafico),  {
+                type: 'bar',
+                labels: etiquetas,
+                data: barChartData,
+                options: {
+                    responsive: true,
+                    tooltips: {
+                      mode: "label",
+                      intersect: false,
+                      enabled: true,
+                       callbacks: {
+                            label: function(tooltipItem, data) {
+                                 var xLabel = data.datasets[tooltipItem.datasetIndex].label;
+                                 var yLabel = tooltipItem.yLabel;
+                                 if (tooltipItem.datasetIndex == indexPorcentaje) return xLabel + ': ' + yLabel + '%';
+                                 else return xLabel + ': ' + yLabel.toLocaleString("es-AR");
+                            }
+                        }
+                    },
+                    elements: {
+                        line: {
+                            fill: false
+                        }
+                    },
+                    scales: {
+                        xAxes: [{
+                            display: true,
+                            gridLines: {
+                                display: false
+                            },
+                            labels: etiquetas,
+                            stacked: true,
+                        }],
+                        yAxes: [{
+                            type: "linear",
+                            display: true,
+                            position: "left",
+                            id: "y-axis-1",
+                            gridLines:{
+                                display: false
+                            },
+                            labels: {
+                                show:true,
+
+                            },
+                            stacked: true,
+                            ticks: {
+                                // agrego separador de miles
+                                callback: function(value, index, ticks) {
+                                    return value.toLocaleString("es-AR");
+                                }
+                            }
+                        }, {
+                            type: "linear",
+                            display: true,
+                            position: "right",
+                            id: "y-axis-2",
+                            gridLines:{
+                                display: false
+                            },
+                            labels: {
+                                show:true,
+
+                            },
+                            stacked: true,
+                            ticks: {
+                                // agrego %
+                                callback: function(value, index, ticks) {
+                                    if (indexPorcentaje !== 0) return value + '%';
+                                    else return value;
+                                }
+                            }
+                        }],
+                    }
+                }
+            });
+        } else {
+            const chart = new Chart(document.getElementById(idGrafico),  {
+                type: 'bar',
+                labels: etiquetas,
+                data: barChartData,
+                options: {
+                    responsive: true,
+                    tooltips: {
+                      mode: "label",
+                      intersect: false,
+                      enabled: true,
+                       callbacks: {
+                            label: function(tooltipItem, data) {
+                                 var xLabel = data.datasets[tooltipItem.datasetIndex].label;
+                                 var yLabel = tooltipItem.yLabel;
+                                 if (tooltipItem.datasetIndex+1 !== indexPorcentaje) return xLabel + ': ' + yLabel.toLocaleString("es-AR");
+                                 else return xLabel + ': ' + yLabel + '%';
+                            }
+                        }
+                    },
+                    elements: {
+                        line: {
+                            fill: false
+                        }
+                    },
+                    scales: {
+                        xAxes: [{
+                            display: true,
+                            gridLines: {
+                                display: false
+                            },
+                            labels: etiquetas,
+                            stacked: true,
+                        }],
+                        yAxes: [{
+                            type: "linear",
+                            display: true,
+                            position: "left",
+                            id: "y-axis-1",
+                            gridLines:{
+                                display: false
+                            },
+                            labels: {
+                                show:true,
+
+                            },
+                            stacked: true,
+                            ticks: {
+                                // agrego separador de miles
+                                callback: function(value, index, ticks) {
+                                    return value.toLocaleString("es-AR");
+                                }
+                            }
+                        }],
+                    }
+                }
+            });
         }
     }
 
@@ -5680,7 +5910,7 @@ function ponchoChart(opt) {
                     valores[pos] = [];
                     colores.push(result.groups.color);
 
-                    if (tipoGrafico == "mixed") {
+                    if (tipoGrafico == "mixed" || tipoGrafico == "mixedStacked") {
                         if (graphType) {
                             if (
                                 graphType == "barra" ||
@@ -5935,6 +6165,18 @@ function ponchoChart(opt) {
                     intersect: false,
                 };
             } else if (tipoGrafico == "pie") {
+                //calculo porcentaje sobre total
+                var total = 0;
+                datos.forEach(function(item) {
+                  var number = Number(item);
+                  total = total + number;
+                })
+                var porcentajes = [];
+                datos.forEach(function(item) {
+                  var number = Number(item);
+                  var porcent = (number * 100) / total;
+                  porcentajes.push(porcent);
+                })
                 toltips = {
                     enabled: true,
                     callbacks: {
@@ -5944,7 +6186,7 @@ function ponchoChart(opt) {
                             ].data[tooltipItem.index];
                             value = numeroFormateado(value);
                             return data["labels"][tooltipItem.index] +
-                                ": " + value;
+                                ": " + value + ' - ' + porcentajes[tooltipItem.index] + '%';
                         }
                     }
                 };
@@ -6255,6 +6497,48 @@ function ponchoChart(opt) {
                                         fill: false,
                                     };
                                 }
+                            } else if (opt.tipoGrafico == 'TreeMap'){
+                                //construyo datasets
+                                var dataset = {
+                                    x: columnas[indiceColor],
+                                    y: datos[0],
+                                    fillColor: codigosColores[indiceColor],
+                                };
+
+                            } else if (opt.tipoGrafico == 'MixedStacked'){
+                                let axisId = 'y-axis-1';
+                                if (indiceColor === tipoGraficosMixed.length - 1) axisId = 'y-axis-2';
+
+                                let tipo = 'bar';
+                                let orden = 2;
+                                if (tipoGraficosMixed[indiceColor] === 'linea') {
+                                    orden = 1;
+                                    tipo = 'line';
+                                }
+
+                                //construyo datasets
+                                if (opt.ejeYderecho !== undefined && opt.ejeYderecho === 'si'){
+                                    var dataset = {
+                                        label: columnas[indiceColor],
+                                        data: datos,
+                                        borderColor: codigosColores[indiceColor],
+                                        backgroundColor: codigosColores[indiceColor],
+                                        fill: false,
+                                        type: tipo,
+                                        yAxisID: axisId,
+                                        order: orden
+                                    };
+                                } else {
+                                    var dataset = {
+                                        label: columnas[indiceColor],
+                                        data: datos,
+                                        borderColor: codigosColores[indiceColor],
+                                        backgroundColor: codigosColores[indiceColor],
+                                        fill: false,
+                                        type: tipo,
+                                        order: orden
+                                    };
+                                }
                             }
 
                             datasets.push(dataset);
@@ -6300,6 +6584,10 @@ function ponchoChart(opt) {
                         opt.idComponenteGrafico, opt.ejeYenCero,
                         posicionLeyendas, toltips, mostrarLeyendas
                     );
+                }  else if (opt.tipoGrafico == 'TreeMap') {
+                    graficoTreeMap(datasets, opt.idComponenteGrafico);
+                } else if (opt.tipoGrafico == 'MixedStacked') {
+                    graficoMixedStacked(datasets, opt.idComponenteGrafico, etiquetas, opt.porcentajesMixed, opt.ejeYderecho);
                 } else {
                     graficoComplejo(
                         etiquetas, tipoGrafico, datasets,
@@ -6318,6 +6606,7 @@ function ponchoChart(opt) {
         }
     }
 }
+
 
 
 /**
