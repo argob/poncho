@@ -1,0 +1,68 @@
+// =============================================================================
+// BORDER RADIUS
+// =============================================================================
+// Define los tamaños base en SCSS, el mapa de escalas, las variables CSS
+// globales (--radius-*) en :root y las clases utilitarias:
+//   - Generales: .radius-{tamaño}
+//   - Por esquina: .radius-{esquina}-{tamaño}
+//
+// Orden de cascada:
+//   1. :root (--radius-*)
+//   2. Clases generales (.radius-xs ... .radius-xxlg)
+//   3. Clases por esquina (.radius-left-top-xs ... .radius-right-bottom-xxlg)
+//   Las esquinas van después para sobrescribir radios generales sin conflictos
+//   de orden entre tamaños.
+//
+// Uso en SCSS:
+//   @use "radius";                -> radius.$radius-lg
+//   @use "radius" as *;           -> $radius-lg o var(--radius-lg)
+//
+// Uso en HTML / CSS:
+//   <div class="radius-md radius-left-top-lg"></div>
+//   .componente { border-radius: var(--radius-lg); }
+//
+// Tamaños disponibles:
+//   xs (4px), sm (8px), md (16px), lg (24px), xlg (32px), xxlg (48px)
+//
+// Esquinas disponibles:
+//   left-top, left-bottom, right-top, right-bottom
+// =============================================================================
+
+$radius-sizes: (
+  "xs": $radius-xs,
+  "sm": $radius-sm,
+  "md": $radius-md,
+  "lg": $radius-lg,
+  "xlg": $radius-xlg,
+  "xxlg": $radius-xxlg,
+);
+
+$radius-corners: (
+  "left-top": border-top-left-radius,
+  "left-bottom": border-bottom-left-radius,
+  "right-top": border-top-right-radius,
+  "right-bottom": border-bottom-right-radius,
+);
+
+// 1. Variables CSS globales en :root
+:root {
+  @each $size-name, $size-value in $radius-sizes {
+    --radius-#{$size-name}: #{$size-value};
+  }
+}
+
+// 2. Clases utilitarias generales apuntando a las variables CSS
+@each $size-name, $size-value in $radius-sizes {
+  .radius-#{$size-name} {
+    border-radius: var(--radius-#{$size-name});
+  }
+}
+
+// 3. Clases por esquina apuntando a las variables CSS
+@each $size-name, $size-value in $radius-sizes {
+  @each $corner-name, $css-prop in $radius-corners {
+    .radius-#{$corner-name}-#{$size-name} {
+      #{$css-prop}: var(--radius-#{$size-name});
+    }
+  }
+}
