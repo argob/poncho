@@ -14692,11 +14692,23 @@ pre {
   border-color: color-mix(in srgb, var(--border-color) 25%, transparent) !important;
 }
 
+.border-opacity-25 {
+  border-color: color-mix(in srgb, var(--border-color) 25%, transparent) !important;
+}
+
 .border-color-50 {
   border-color: color-mix(in srgb, var(--border-color) 50%, transparent) !important;
 }
 
+.border-opacity-50 {
+  border-color: color-mix(in srgb, var(--border-color) 50%, transparent) !important;
+}
+
 .border-color-75 {
+  border-color: color-mix(in srgb, var(--border-color) 75%, transparent) !important;
+}
+
+.border-opacity-75 {
   border-color: color-mix(in srgb, var(--border-color) 75%, transparent) !important;
 }
 
