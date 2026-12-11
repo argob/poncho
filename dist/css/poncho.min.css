@@ -10121,7 +10121,7 @@ form > fieldset > legend {
   height: 44px;
   padding: 6px 16px;
   border: solid 1px #555555;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: none;
 }
 .form-control[disabled], .form-control[readonly] {
@@ -10130,7 +10130,7 @@ form > fieldset > legend {
 
 fieldset.framed {
   padding: 10px 30px;
-  border-radius: 10px;
+  border-radius: 8px;
   margin-bottom: 30px;
   border: 1px solid #DDDDDD;
 }
@@ -10158,7 +10158,7 @@ select.input-sm {
 .input-group-lg > .form-control,
 .input-group-lg > .input-group-addon,
 .input-group-lg > .input-group-btn > .btn {
-  border-radius: 10px;
+  border-radius: 8px;
   font-size: 1.11em;
   height: 65px;
   line-height: 1.3333333;
@@ -10206,7 +10206,7 @@ select.input-sm {
 }
 
 .input-group-shadow {
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: none;
   border: solid 1px #E9E9E9;
 }
@@ -10309,7 +10309,7 @@ input[type=text]:-ms-input-placeholder {
   height: 54px;
   padding: 6px 8px;
   border: 1px solid #DDDDDD;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.075);
   font-weight: 500;
   color: #141414;
@@ -10331,7 +10331,7 @@ input[type=text]:-ms-input-placeholder {
   height: 54px;
   padding: 6px 8px;
   border: 1px solid #DDDDDD;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: inset 0 2px 2px rgba(0, 0, 0, 0.075);
   font-weight: 500;
   color: #141414;
@@ -10367,7 +10367,7 @@ input[type=text]:-ms-input-placeholder {
   font-size: 0.88em;
   height: 44px;
   padding: 6px 16px;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: none;
 }
 
@@ -10381,16 +10381,16 @@ input[type=text]:-ms-input-placeholder {
 
 .select2-dropdown {
   padding: 12px;
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  border-radius: 10px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
   border: 1px solid #dbdbdb;
 }
 
 .select2-search__field {
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  border-radius: 10px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
 }
 
 .select2-selection__arrow {
@@ -10403,18 +10403,18 @@ input[type=text]:-ms-input-placeholder {
 
 .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable,
 .select2-container--default .select2-results__option--selected {
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  border-radius: 10px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
 }
 
 .select2-results__option--selectable {
   padding: 6px 12px;
 }
 .select2-results__option--selectable:hover {
-  -webkit-border-radius: 10px;
-  -moz-border-radius: 10px;
-  border-radius: 10px;
+  -webkit-border-radius: 8px;
+  -moz-border-radius: 8px;
+  border-radius: 8px;
 }
 
 .webform-component .select2 {
@@ -10429,11 +10429,11 @@ input[type=text]:-ms-input-placeholder {
   font-size: 0.88em;
   height: 44px;
   padding: 6px 16px;
-  border-radius: 10px;
+  border-radius: 8px;
   box-shadow: none;
 }
 .select-component .select2-container--open .select2-dropdown--below {
-  border-radius: 10px;
+  border-radius: 8px;
   border: 1px solid var(--gray-light, #ddd);
   box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
   padding: 10px;
@@ -10466,7 +10466,7 @@ input[type=text]:-ms-input-placeholder {
 }
 .select-component .select2-container--default .select2-results__option--highlighted.select2-results__option--selectable {
   background-color: var(--primary, --primary);
-  border-radius: 9px;
+  border-radius: 8px;
   transition: background-color 0.2s ease-in;
 }
 .select-component .select2-results__options {
