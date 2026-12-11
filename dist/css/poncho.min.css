@@ -17785,6 +17785,7 @@ Cuando un elemento en inferior al breakpoint los caret cambian el tamaño
   --radius-lg: 24px;
   --radius-xlg: 32px;
   --radius-xxlg: 48px;
+  --radius-0: 0;
 }
 
 .radius-xs {
@@ -17809,6 +17810,10 @@ Cuando un elemento en inferior al breakpoint los caret cambian el tamaño
 
 .radius-xxlg {
   border-radius: var(--radius-xxlg);
+}
+
+.radius-0 {
+  border-radius: var(--radius-0);
 }
 
 .radius-left-top-xs {
@@ -17905,6 +17910,22 @@ Cuando un elemento en inferior al breakpoint los caret cambian el tamaño
 
 .radius-right-bottom-xxlg {
   border-bottom-right-radius: var(--radius-xxlg);
+}
+
+.radius-left-top-0 {
+  border-top-left-radius: var(--radius-0);
+}
+
+.radius-left-bottom-0 {
+  border-bottom-left-radius: var(--radius-0);
+}
+
+.radius-right-top-0 {
+  border-top-right-radius: var(--radius-0);
+}
+
+.radius-right-bottom-0 {
+  border-bottom-right-radius: var(--radius-0);
 }
 
 /* FORMULARIOS Y SELECT2 */
