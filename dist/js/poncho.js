@@ -5573,6 +5573,20 @@ function ponchoChart(opt) {
     function graficoTreeMap(datos, idGrafico) {
         const $grafica = document.getElementById(idGrafico);
 
+       //calculo porcentaje sobre total
+        var total = 0;
+        datos.forEach(function(item) {
+          var number = Number(item.y);
+          total = total + number;
+        })
+
+        var porcentajes = [];
+        datos.forEach(function(item) {
+          var number = Number(item.y);
+          var porcent = (number * 100) / total;
+          porcentajes.push(porcent);
+        })
+
         var options = {
           series: [
             {
@@ -5586,6 +5600,38 @@ function ponchoChart(opt) {
             height: 650,
             type: "treemap",
           },
+           tooltip: {
+                custom: function({
+                    series, seriesIndex, dataPointIndex, w
+                }) {
+                    var value = series[seriesIndex][dataPointIndex];
+                    const seriesName = w.globals.seriesNames[seriesIndex];
+                    var data = w.globals.initialSeries[seriesIndex].data[dataPointIndex];
+                    const color = data.fillColor;
+                    var numero = porcentajes[dataPointIndex];
+                    var numeroForma = numeroFormateado(numero);
+                    //chequeo variable para mostrar porcentaje sobre el total
+                    if (opt.mostrarPorcentajeSobreTotal !== undefined && opt.mostrarPorcentajeSobreTotal === 'si'){
+                       return `
+                        <div class="apx-custom-tooltip" style="border-left: 10px solid ${color};">
+                          <div class="apx-tooltip-header">
+                            <span class="apx-tooltip-dot" style="background-color: ${color};"> </span>
+                            <span>${data.x}: <strong>${data.y}</strong> - ${numeroForma}%</span>
+                          </div>
+                        </div>
+                      `;
+                    } else {
+                        return `
+                        <div class="apx-custom-tooltip" style="border-left: 10px solid ${color};">
+                          <div class="apx-tooltip-header">
+                            <span class="apx-tooltip-dot" style="background-color: ${color};"> </span>
+                            <span>${data.x}: <strong>${data.y}</strong></span>
+                          </div>
+                        </div>
+                      `;
+                    }
+                }
+            },
         };
 
         var chart = new ApexCharts($grafica, options);
@@ -6185,8 +6231,16 @@ function ponchoChart(opt) {
                                 tooltipItem.datasetIndex
                             ].data[tooltipItem.index];
                             value = numeroFormateado(value);
-                            return data["labels"][tooltipItem.index] +
-                                ": " + value + ' - ' + porcentajes[tooltipItem.index] + '%';
+                            //chequeo variable para mostrar porcentaje sobre el total
+                            if (opt.mostrarPorcentajeSobreTotal !== undefined && opt.mostrarPorcentajeSobreTotal === 'si'){
+                                var numero = porcentajes[tooltipItem.index];
+                                var numeroForma = numeroFormateado(numero);
+                                return data["labels"][tooltipItem.index] +
+                                    ": " + value + ' - ' + numeroForma + '%';
+                            } else {
+                                return data["labels"][tooltipItem.index] +
+                                    ": " + value;
+                            }
                         }
                     }
                 };
@@ -6606,8 +6660,6 @@ function ponchoChart(opt) {
         }
     }
 }
-
-
 
 /**
  * PONCHO MAP
