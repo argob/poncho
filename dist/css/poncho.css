@@ -17778,6 +17778,135 @@ Cuando un elemento en inferior al breakpoint los caret cambian el tamaño
   padding-left: 9px;
 }
 
+:root {
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-xlg: 32px;
+  --radius-xxlg: 48px;
+}
+
+.radius-xs {
+  border-radius: var(--radius-xs);
+}
+
+.radius-sm {
+  border-radius: var(--radius-sm);
+}
+
+.radius-md {
+  border-radius: var(--radius-md);
+}
+
+.radius-lg {
+  border-radius: var(--radius-lg);
+}
+
+.radius-xlg {
+  border-radius: var(--radius-xlg);
+}
+
+.radius-xxlg {
+  border-radius: var(--radius-xxlg);
+}
+
+.radius-left-top-xs {
+  border-top-left-radius: var(--radius-xs);
+}
+
+.radius-left-bottom-xs {
+  border-bottom-left-radius: var(--radius-xs);
+}
+
+.radius-right-top-xs {
+  border-top-right-radius: var(--radius-xs);
+}
+
+.radius-right-bottom-xs {
+  border-bottom-right-radius: var(--radius-xs);
+}
+
+.radius-left-top-sm {
+  border-top-left-radius: var(--radius-sm);
+}
+
+.radius-left-bottom-sm {
+  border-bottom-left-radius: var(--radius-sm);
+}
+
+.radius-right-top-sm {
+  border-top-right-radius: var(--radius-sm);
+}
+
+.radius-right-bottom-sm {
+  border-bottom-right-radius: var(--radius-sm);
+}
+
+.radius-left-top-md {
+  border-top-left-radius: var(--radius-md);
+}
+
+.radius-left-bottom-md {
+  border-bottom-left-radius: var(--radius-md);
+}
+
+.radius-right-top-md {
+  border-top-right-radius: var(--radius-md);
+}
+
+.radius-right-bottom-md {
+  border-bottom-right-radius: var(--radius-md);
+}
+
+.radius-left-top-lg {
+  border-top-left-radius: var(--radius-lg);
+}
+
+.radius-left-bottom-lg {
+  border-bottom-left-radius: var(--radius-lg);
+}
+
+.radius-right-top-lg {
+  border-top-right-radius: var(--radius-lg);
+}
+
+.radius-right-bottom-lg {
+  border-bottom-right-radius: var(--radius-lg);
+}
+
+.radius-left-top-xlg {
+  border-top-left-radius: var(--radius-xlg);
+}
+
+.radius-left-bottom-xlg {
+  border-bottom-left-radius: var(--radius-xlg);
+}
+
+.radius-right-top-xlg {
+  border-top-right-radius: var(--radius-xlg);
+}
+
+.radius-right-bottom-xlg {
+  border-bottom-right-radius: var(--radius-xlg);
+}
+
+.radius-left-top-xxlg {
+  border-top-left-radius: var(--radius-xxlg);
+}
+
+.radius-left-bottom-xxlg {
+  border-bottom-left-radius: var(--radius-xxlg);
+}
+
+.radius-right-top-xxlg {
+  border-top-right-radius: var(--radius-xxlg);
+}
+
+.radius-right-bottom-xxlg {
+  border-bottom-right-radius: var(--radius-xxlg);
+}
+
 /* FORMULARIOS Y SELECT2 */
 /* Oculta selección previa de meses */
 #filter-cuando + .select2-container .select2-selection__choice {
