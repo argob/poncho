@@ -27,7 +27,6 @@
     <script src="../../utils/replace-special-chars/replace-special-chars.js"></script>
     <script src="../../utils/slugify/slugify.js"></script>
     <script src="../../utils/to-title-case/to-title-case.js"></script>
-    <script src="../../utils/secure-html/secure-html.js"></script>
     <script src="../src/js/poncho-map.js"></script>
     <script src="../src/js/poncho-map-filter.js"></script>
     <script src="../src/js/poncho-map-search.js"></script>
@@ -95,11 +94,11 @@
                 </div>
             </div>
             <!-- / poncho map -->
-
-      
-                <div data-code-from="code_map_1" class="m-y-1" data-title="Código para el mapa 1"></div>
-          
+            <div data-code-from="code_map_1" class="m-y-1" data-title="Código para el mapa 1"></div>
         </div>
+
+
+
         <div class="col-md-6">
             <!-- PONCHO MAP SEARCH -->
             <form>
@@ -131,16 +130,7 @@
             </div>
             <!-- / PONCHO MAP -->
 
-
-
-
-                <div data-code-from="code_map_2" class="m-y-1" data-title="Código para el mapa 2"></div>
-
-
-
-
-
-
+            <div data-code-from="code_map_2" class="m-y-1" data-title="Código para el mapa 2"></div>
         </div>
     </div>
     </div>
@@ -148,6 +138,7 @@
 <!-- SCRIPTS -->
 <script id="code_map_1">
 // PRIMER MAPA
+var filter1;
 (async () => {
     const loaderMap1 = new PonchoMapLoader({scope: "uno"});
     loaderMap1.load();
@@ -158,12 +149,13 @@
     const {entries, headers} = gapi_data;
 
     const mapOptions1 = {
+        debug: false,
+        error_reporting: false,
         // id_mixing: ['id', 'foo', 'nombre'],
         "wizard": true,
         "scope": "uno",
         "title": "name",
         tooltip: true,
-        "error_reporting": true,
         "headers": headers,
         "template_structure": {
             "values": [
@@ -179,15 +171,25 @@
         "scroll": true,
         "slider": false
     };
-    const filter1 = new PonchoMapFilter(entries, mapOptions1);
+    filter1 = new PonchoMapFilter(entries, mapOptions1);
     filter1.render();
 
     const searchOptions1 = {
         "scope": "poncho-map-search",
         "placeholder": "Buscar en el geoJSON",
         "datalist": true,
-        "search_fields": ["title"],
-        "datalist": true
+        "search_fields": [      
+        "name",
+        "address",
+        "locality",
+        "province",
+        "phone"],
+         combobox: true,
+            combobox_options: {
+                max_results: 20,
+                display: "fit-content",
+            },
+        "datalist": false
     };
     const search1 = new PonchoMapSearch(filter1, searchOptions1);
     search1.render();
@@ -208,7 +210,6 @@ function _divMarker(imageUrl, text) {
     img.alt = "";
     img.setAttribute("width", 34);
     img.setAttribute("height", 34);
-
 
     return new L.icon({
         iconUrl: imageUrl,

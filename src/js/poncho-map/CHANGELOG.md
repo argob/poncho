@@ -4,32 +4,44 @@
 <!-- omit in toc -->
 ## En ésta página
 
-- [Release 2.2.7](#release-227)
-  - [PonchoMap](#ponchomap-6)
-- [Release 2.2.6](#release-226)
+- [Release 2.2.8](#release-228)
   - [PonchoMap](#ponchomap)
+- [Release 2.2.7](#release-227)
+  - [PonchoMap](#ponchomap-1)
+- [Release 2.2.6](#release-226)
+  - [PonchoMap](#ponchomap-2)
 - [Release 2.2.5](#release-225)
   - [Accesibilidad WAI-ARIA](#accesibilidad-wai-aria)
 - [Release 2.2.4](#release-224)
-  - [PonchoMap](#ponchomap-1)
+  - [PonchoMap](#ponchomap-3)
   - [PonchoMap, PonchoMapFilter y PonchoMapSearch](#ponchomap-ponchomapfilter-y-ponchomapsearch)
 - [Release 2.2.3](#release-223)
-  - [PonchoMap](#ponchomap-2)
-- [Release 2.2.2](#release-222)
-  - [PonchoMap](#ponchomap-3)
-- [Release 2.2.1](#release-221)
   - [PonchoMap](#ponchomap-4)
+- [Release 2.2.2](#release-222)
+  - [PonchoMap](#ponchomap-5)
+- [Release 2.2.1](#release-221)
+  - [PonchoMap](#ponchomap-6)
   - [PonchoMapFilter](#ponchomapfilter)
   - [PonchoMapSearch](#ponchomapsearch)
 - [Release 2.2](#release-22)
   - [PonchoMapFilter](#ponchomapfilter-1)
   - [PonchoMapLoader](#ponchomaploader)
-  - [PonchoMap](#ponchomap-5)
+  - [PonchoMap](#ponchomap-7)
   - [PonchoMapSearch](#ponchomapsearch-1)
 - [Release 2.1.4](#release-214)
 - [Release 2.1.3](#release-213)
 - [Release 2.1.2](#release-212)
 - [Release 2.1.1](#release-211)
+
+
+## Release 2.2.8
+
+### PonchoMap
+
+ - **Validación de números decimales (isValidFloat)**: Se incorporó la utilidad `isValidFloat` para detectar errores de sintaxis numérica y habilitar, mediante la opción `{ allowComma: true }`, valores decimales escritos con coma en lugar de punto.
+ - **Omisión de entradas con coordenadas inválidas**: Al generar features GeoJSON, ahora se descartan las entradas cuya latitud o longitud no superan la validación, evitando features incompletas o corruptas en la colección.
+ - **Corrección de advertencias en modo depuración**: Se resolvió el problema que impedía mostrar mensajes de advertencia (warning) cuando estaban activadas las opciones `debug: true` y `error_reporting: true`.
+ - **Corrección en validateCoordenates**: Se corrigió un fallo en la validación de coordenadas cuando la comprobación de flotante devolvía false.
 
 
 ## Release 2.2.7

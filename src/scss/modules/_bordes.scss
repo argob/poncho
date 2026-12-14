@@ -53,7 +53,10 @@ $sides: (
 
 // Opacidad (.border-color-25, .border-color-50, .border-color-75)
 @each $value in 25, 50, 75 {
-    .border-color-#{$value} {
+    .border-color-#{$value} { //deprecated no usar
+        border-color: color-mix(in srgb, var(--border-color) #{$value * 1%}, transparent) !important;
+    }
+    .border-opacity-#{$value} {
         border-color: color-mix(in srgb, var(--border-color) #{$value * 1%}, transparent) !important;
     }
 }
