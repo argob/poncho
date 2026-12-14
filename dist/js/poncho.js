@@ -7309,7 +7309,7 @@ class PonchoMap {
      * Versión poncho
      */
     get version(){
-        return "2.2.7";
+        return "2.2.8";
     }
 
 
@@ -7495,6 +7495,53 @@ class PonchoMap {
             return false;
         }
         return Object.keys(obj).length === 0;
+    }
+
+
+    /**
+     * Valida si un valor es un `float` finito válido, aceptando tanto 
+     * valores de tipo `number` como cadenas de texto (`string`).
+     *
+     * @param {number|string} value - Valor a validar.
+     * @param {Object} [options] - Opciones de formato para cadenas de texto.
+     * @param {boolean} [options.allowComma=false] - Si es `true`, permite 
+     * coma `,` como separador decimal.
+     * @param {boolean} [options.allowExponential=false] - Si es `true`, 
+     * permite notación científica (p. ej. `1e-5` o `2.5E+3`).
+     * @returns {boolean} `true` si el valor representa un número flotante 
+     * finito válido; en caso contrario, `false`.
+     *
+     * @example
+     * isValidFloat(60.1731); // true
+     * isValidFloat("60.1731"); // true
+     * isValidFloat("60,1731", { allowComma: true }); // true
+     * isValidFloat("1.5e2", { allowExponential: true }); // true
+     * isValidFloat("60.1731.2095"); // false
+     * isValidFloat(NaN); // false
+     */
+    isValidFloat(value, {allowComma=false, allowExponential=false} = {}) {
+        if (typeof value === "number") {
+            return Number.isFinite(value);
+        }
+
+        if (typeof value !== "string") {
+            return false;
+        }
+
+        const trimmed = value.trim();
+        if (!trimmed) return false;
+
+        const normalized = allowComma ? trimmed.replace(",", ".") : trimmed;
+
+        const pattern = allowExponential
+            ? /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/
+            : /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
+
+        if (!pattern.test(normalized)) {
+            return false;
+        }
+
+        return Number.isFinite(Number(normalized));
     }
 
 
@@ -8489,9 +8536,25 @@ class PonchoMap {
      * falso en caso contrario.
      */
     validateCoordinates(latitude, longitude) {
-        // Validar que los parámetros no sean null, undefined, o strings vacíos
+        // Validar que los parámetros no sean null, undefined, o 
+        // strings vacíos
         if (latitude == null || longitude == null ||
             latitude === '' || longitude === '') {
+            return false;
+        }
+
+        // Validar que los parámetros sean números o strings
+        if (!this.isValidFloat(latitude)){
+            this.logger.error(
+                '[isValidFloat]', `Número inválido para latitud: ${latitude}`
+            );    
+            return false;
+        } 
+        
+        if(!this.isValidFloat(longitude)) {
+            this.logger.error(
+                '[isValidFloat]', `Número inválido para longitud: ${longitude}`
+            );    
             return false;
         }
 
@@ -8504,7 +8567,7 @@ class PonchoMap {
         // Verificar que sean números válidos (no NaN ni Infinity)
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
             return false;
-        }
+        }   
 
         // Validar rango de latitud: -90 a 90 grados
         const isValidLatitude = (lat >= -90 && lat <= 90);
@@ -8728,26 +8791,31 @@ class PonchoMap {
 
         const latitude = entry[this.latitude];
         const longitude = entry[this.longitude];
-        
+
         if(!this.validateCoordinates(latitude, longitude)){
             this.showAlert(
                 {
-                    title: `El documento JSON contiene errores en la definición de `
-                        + `latitud y longitud.`,
+                    title: `El documento JSON contiene errores en la `
+                        + `definición de latitud y longitud, por lo que el `
+                        + `punto fue removido del mapa.`,
                     messages: [
                         `Corrobore que los valores de las claves para `
                             + `<code>latitud</code> `
                             + `(${this.latitude}) y <code>longitud</code> `
                             + `(${this.longitude}), no estén vacíos.`,
+                        "Revise que los valores de georreferencia tengan una sintaxis apropiada.",
                         "Revise que el separador de decimales sea un punto y no una coma.",
-                        "Verifque que los rangos de latitud y longitud sean correctos."
+                        "Verifque que los rangos de latitud y longitud sean correctos.",
                     ],
                     terminal: entry
                 },
-                "warning"
+                "danger"
             ); 
+
+            return;
         };
 
+        // Remuevo las claves de latitud y longitud del objeto de properties
         delete entry[this.latitude];
         delete entry[this.longitude];
 
@@ -8779,7 +8847,7 @@ class PonchoMap {
      * @returns {object}
      */
     features = (entries) => {
-        return entries.map(this.feature);
+        return entries.map(this.feature).filter(Boolean);
     };
 
 
