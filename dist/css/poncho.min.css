@@ -16844,24 +16844,14 @@ html {
   --gradient-end: var(--arg-azul);
 }
 
-.bg-arg-info-to-arg-azul, .bg-arg-azul-to-arg-info, .bg-arg-palta-to-arg-azul, .bg-arg-azul-to-arg-palta, .bg-arg-maiz-to-arg-verdin, .bg-miarg-oscuro-to-miarg-azul, .bg-arg-fucsia-800-to-arg-fucsia-200, .bg-arg-naranja-700-to-arg-naranja-200, .bg-arg-turquesa-900-to-arg-turquesa-200, .bg-arg-gris-intermedio-to-arg-gris-niebla, .bg-arg-azul-to-miarg-azul {
+.bg-arg-azul-to-arg-info, .bg-arg-azul-to-arg-palta, .bg-arg-maiz-to-arg-verdin, .bg-miarg-oscuro-to-miarg-azul, .bg-arg-fucsia-800-to-arg-fucsia-200, .bg-arg-naranja-700-to-arg-naranja-200, .bg-arg-turquesa-900-to-arg-turquesa-200, .bg-arg-azul-to-miarg-azul {
   color: var(--arg-blanco);
   background-image: linear-gradient(var(--gradient-direction), var(--gradient-start) var(--gradient-stop), var(--gradient-end));
-}
-
-.bg-arg-info-to-arg-azul {
-  --gradient-start: var(--arg-info);
-  --gradient-end: var(--arg-azul);
 }
 
 .bg-arg-azul-to-arg-info {
   --gradient-start: var(--arg-azul);
   --gradient-end: var(--arg-info);
-}
-
-.bg-arg-palta-to-arg-azul {
-  --gradient-start: var(--arg-palta);
-  --gradient-end: var(--arg-azul);
 }
 
 .bg-arg-azul-to-arg-palta {
@@ -16892,11 +16882,6 @@ html {
 .bg-arg-turquesa-900-to-arg-turquesa-200 {
   --gradient-start: var(--arg-turquesa-900);
   --gradient-end: var(--arg-turquesa-200);
-}
-
-.bg-arg-gris-intermedio-to-arg-gris-niebla {
-  --gradient-start: var(--arg-gris-intermedio);
-  --gradient-end: var(--arg-gris-niebla);
 }
 
 .bg-arg-azul-to-miarg-azul {
@@ -16982,7 +16967,7 @@ html {
   --hr-height: 6px;
 }
 
-.hr-arg-info-to-arg-azul, .hr-arg-azul-to-arg-info, .hr-arg-palta-to-arg-azul, .hr-arg-azul-to-arg-palta, .hr-arg-maiz-to-arg-verdin, .hr-miarg-oscuro-to-miarg-azul, .hr-arg-fucsia-800-to-arg-fucsia-200, .hr-arg-naranja-700-to-arg-naranja-200, .hr-arg-turquesa-900-to-arg-turquesa-200, .hr-arg-gris-intermedio-to-arg-gris-niebla, .hr-arg-azul-to-miarg-azul {
+.hr-arg-azul-to-arg-info, .hr-arg-azul-to-arg-palta, .hr-arg-maiz-to-arg-verdin, .hr-miarg-oscuro-to-miarg-azul, .hr-arg-fucsia-800-to-arg-fucsia-200, .hr-arg-naranja-700-to-arg-naranja-200, .hr-arg-turquesa-900-to-arg-turquesa-200, .hr-arg-azul-to-miarg-azul {
   margin: 1rem 0;
   border: none;
   height: var(--hr-height);
@@ -16990,19 +16975,9 @@ html {
   background-image: linear-gradient(var(--gradient-direction), var(--gradient-start) 0, var(--gradient-end));
 }
 
-.hr-arg-info-to-arg-azul {
-  --gradient-start: var(--arg-info);
-  --gradient-end: var(--arg-azul);
-}
-
 .hr-arg-azul-to-arg-info {
   --gradient-start: var(--arg-azul);
   --gradient-end: var(--arg-info);
-}
-
-.hr-arg-palta-to-arg-azul {
-  --gradient-start: var(--arg-palta);
-  --gradient-end: var(--arg-azul);
 }
 
 .hr-arg-azul-to-arg-palta {
@@ -17033,11 +17008,6 @@ html {
 .hr-arg-turquesa-900-to-arg-turquesa-200 {
   --gradient-start: var(--arg-turquesa-900);
   --gradient-end: var(--arg-turquesa-200);
-}
-
-.hr-arg-gris-intermedio-to-arg-gris-niebla {
-  --gradient-start: var(--arg-gris-intermedio);
-  --gradient-end: var(--arg-gris-niebla);
 }
 
 .hr-arg-azul-to-miarg-azul {
