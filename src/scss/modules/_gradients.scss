@@ -11,24 +11,10 @@ html {
 // --- Definición de mixes: (inicio fin) ---
 $connector: "to-";
 
-// El nombre de la clase se arma como .bg-mix-<inicio>-<fin>
-$bg-mixes: (
-  arg-info arg-azul,
-  arg-azul arg-info,
-  arg-palta arg-azul,
-  arg-azul arg-palta,
-  arg-maiz arg-verdin,
-  miarg-oscuro miarg-azul,
-  arg-fucsia-800 arg-fucsia-200,
-  arg-naranja-700 arg-naranja-200,
-  arg-turquesa-900 arg-turquesa-200,
-  arg-gris-intermedio arg-gris-niebla,
-  arg-azul miarg-azul
-);
 
 // Lista de selectores generada: .bg-mix-info-azul, .bg-mix-azul-info, ...
 $bg-selectors: "";
-@each $start, $end in $bg-mixes {
+@each $start, $end in $gradients {
   @if $bg-selectors != "" {
     $bg-selectors: "#{$bg-selectors}, ";
   }
@@ -46,7 +32,7 @@ $bg-selectors: "";
 }
 
 // selectores mix
-@each $start, $end in $bg-mixes {
+@each $start, $end in $gradients {
   //.bg-#{removePrefix($start)}-#{removePrefix($end)} {
   .bg-#{$start}-#{$connector}#{$end} {
     --gradient-start: var(--#{$start});
@@ -120,7 +106,7 @@ html {
 
 // Lista de selectores generada: .bg-mix-info-azul, .bg-mix-azul-info, ...
 $hr-selectors: "";
-@each $start, $end in $bg-mixes {
+@each $start, $end in $gradients {
   @if $hr-selectors != "" {
     $hr-selectors: "#{$hr-selectors}, ";
   }
@@ -141,7 +127,7 @@ $hr-selectors: "";
 }
 
 // selectores mix
-@each $start, $end in $bg-mixes {
+@each $start, $end in $gradients {
   // .hr-#{removePrefix($start)}-#{removePrefix($end)} {
   .hr-#{$start}-#{$connector}#{$end} {
     --gradient-start: var(--#{$start});
