@@ -1,6 +1,6 @@
 const fs = require('fs');
 const {Color} = require('./js/color/src/js/color');
-const {illustrationColors, headersBackground} = require('./js/color/src/js/color-variations');
+const {illustrationColors, headersBackground, ponchoGradients} = require('./js/color/src/js/color-variations');
 const {
     ponchoColorDefinitionsList
 } = require('./js/color/src/js/color-definitions');
@@ -112,7 +112,14 @@ html {
             ...contentListRoot
         ].join("\n\t")
     }
-}`;
+}
+    
+$gradients: ${ponchoGradients.map(function(entry){
+    const [code, gradient] = entry;
+    return `("${code}", "${gradient}")`;
+}).join(",\n")};
+
+`;
 // end template 
 
 
