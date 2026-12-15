@@ -16835,53 +16835,73 @@ DEGRADÉ: .bg-mix-azul-info .bg-mix-info-azul .bg-mix-palta-azul .bg-mix-azul-pa
     margin-left: 25px;
   }
 }
-/*
-@use "sass:string";
-@function removePrefix($string) {
-  $dash-index: string.index($string, "-");
-  @if $dash-index {
-    @return string.slice($string, $dash-index + 1);
-  }
-  @return $string;
-}
-*/
 :root,
 html {
   /* Valores por defecto para los mix */
   --gradient-direction: to right;
-  --gradient-stop: 75%;
+  --gradient-stop: 0;
   --gradient-start: var(--arg-info);
   --gradient-end: var(--arg-azul);
 }
 
-.bg-mix-info-azul, .bg-mix-azul-info, .bg-mix-palta-azul, .bg-mix-azul-palta, .bg-mix-maiz-verdin {
+.bg-arg-info-to-arg-azul, .bg-arg-azul-to-arg-info, .bg-arg-palta-to-arg-azul, .bg-arg-azul-to-arg-palta, .bg-arg-maiz-to-arg-verdin, .bg-miarg-oscuro-to-miarg-azul, .bg-arg-fucsia-800-to-arg-fucsia-200, .bg-arg-naranja-700-to-arg-naranja-200, .bg-arg-turquesa-900-to-arg-turquesa-200, .bg-arg-gris-intermedio-to-arg-gris-niebla, .bg-arg-azul-to-miarg-azul {
   color: var(--arg-blanco);
   background-image: linear-gradient(var(--gradient-direction), var(--gradient-start) var(--gradient-stop), var(--gradient-end));
 }
 
-.bg-mix-info-azul {
+.bg-arg-info-to-arg-azul {
   --gradient-start: var(--arg-info);
   --gradient-end: var(--arg-azul);
 }
 
-.bg-mix-azul-info {
+.bg-arg-azul-to-arg-info {
   --gradient-start: var(--arg-azul);
   --gradient-end: var(--arg-info);
 }
 
-.bg-mix-palta-azul {
+.bg-arg-palta-to-arg-azul {
   --gradient-start: var(--arg-palta);
   --gradient-end: var(--arg-azul);
 }
 
-.bg-mix-azul-palta {
+.bg-arg-azul-to-arg-palta {
   --gradient-start: var(--arg-azul);
   --gradient-end: var(--arg-palta);
 }
 
-.bg-mix-maiz-verdin {
+.bg-arg-maiz-to-arg-verdin {
   --gradient-start: var(--arg-maiz);
   --gradient-end: var(--arg-verdin);
+}
+
+.bg-miarg-oscuro-to-miarg-azul {
+  --gradient-start: var(--miarg-oscuro);
+  --gradient-end: var(--miarg-azul);
+}
+
+.bg-arg-fucsia-800-to-arg-fucsia-200 {
+  --gradient-start: var(--arg-fucsia-800);
+  --gradient-end: var(--arg-fucsia-200);
+}
+
+.bg-arg-naranja-700-to-arg-naranja-200 {
+  --gradient-start: var(--arg-naranja-700);
+  --gradient-end: var(--arg-naranja-200);
+}
+
+.bg-arg-turquesa-900-to-arg-turquesa-200 {
+  --gradient-start: var(--arg-turquesa-900);
+  --gradient-end: var(--arg-turquesa-200);
+}
+
+.bg-arg-gris-intermedio-to-arg-gris-niebla {
+  --gradient-start: var(--arg-gris-intermedio);
+  --gradient-end: var(--arg-gris-niebla);
+}
+
+.bg-arg-azul-to-miarg-azul {
+  --gradient-start: var(--arg-azul);
+  --gradient-end: var(--miarg-azul);
 }
 
 .bg-gradient-to-right {
@@ -16933,10 +16953,130 @@ html {
 }
 
 @media (max-width: 992px) {
-  .bg-mix-info-azul, .bg-mix-azul-info, .bg-mix-palta-azul, .bg-mix-azul-palta, .bg-mix-maiz-verdin {
+  .bg-solid-below-lg {
+    background-image: none;
+    background-color: var(--gradient-start);
     --gradient-stop: 100%;
   }
 }
+@media (max-width: 776px) {
+  .bg-solid-below-md {
+    background-image: none;
+    background-color: var(--gradient-start);
+    --gradient-stop: 100%;
+  }
+}
+/**
+ * Generador de clases de bordes de colores
+ * ([nombre], [valor])
+ */
+.barra-buscador-ant-mig {
+  min-height: 1px;
+  height: 6px;
+  background: linear-gradient(to right, var(--miarg-oscuro), var(--miarg-azul));
+  border: none;
+}
+
+:root,
+html {
+  --hr-height: 6px;
+}
+
+.hr-arg-info-to-arg-azul, .hr-arg-azul-to-arg-info, .hr-arg-palta-to-arg-azul, .hr-arg-azul-to-arg-palta, .hr-arg-maiz-to-arg-verdin, .hr-miarg-oscuro-to-miarg-azul, .hr-arg-fucsia-800-to-arg-fucsia-200, .hr-arg-naranja-700-to-arg-naranja-200, .hr-arg-turquesa-900-to-arg-turquesa-200, .hr-arg-gris-intermedio-to-arg-gris-niebla, .hr-arg-azul-to-miarg-azul {
+  margin: 1rem 0;
+  border: none;
+  height: var(--hr-height);
+  color: var(--arg-blanco);
+  background-image: linear-gradient(var(--gradient-direction), var(--gradient-start) 0, var(--gradient-end));
+}
+
+.hr-arg-info-to-arg-azul {
+  --gradient-start: var(--arg-info);
+  --gradient-end: var(--arg-azul);
+}
+
+.hr-arg-azul-to-arg-info {
+  --gradient-start: var(--arg-azul);
+  --gradient-end: var(--arg-info);
+}
+
+.hr-arg-palta-to-arg-azul {
+  --gradient-start: var(--arg-palta);
+  --gradient-end: var(--arg-azul);
+}
+
+.hr-arg-azul-to-arg-palta {
+  --gradient-start: var(--arg-azul);
+  --gradient-end: var(--arg-palta);
+}
+
+.hr-arg-maiz-to-arg-verdin {
+  --gradient-start: var(--arg-maiz);
+  --gradient-end: var(--arg-verdin);
+}
+
+.hr-miarg-oscuro-to-miarg-azul {
+  --gradient-start: var(--miarg-oscuro);
+  --gradient-end: var(--miarg-azul);
+}
+
+.hr-arg-fucsia-800-to-arg-fucsia-200 {
+  --gradient-start: var(--arg-fucsia-800);
+  --gradient-end: var(--arg-fucsia-200);
+}
+
+.hr-arg-naranja-700-to-arg-naranja-200 {
+  --gradient-start: var(--arg-naranja-700);
+  --gradient-end: var(--arg-naranja-200);
+}
+
+.hr-arg-turquesa-900-to-arg-turquesa-200 {
+  --gradient-start: var(--arg-turquesa-900);
+  --gradient-end: var(--arg-turquesa-200);
+}
+
+.hr-arg-gris-intermedio-to-arg-gris-niebla {
+  --gradient-start: var(--arg-gris-intermedio);
+  --gradient-end: var(--arg-gris-niebla);
+}
+
+.hr-arg-azul-to-miarg-azul {
+  --gradient-start: var(--arg-azul);
+  --gradient-end: var(--miarg-azul);
+}
+
+.hr-gradient-0 {
+  --gradient-stop: 0%;
+}
+
+.hr-gradient-25 {
+  --gradient-stop: 25%;
+}
+
+.hr-gradient-50 {
+  --gradient-stop: 50%;
+}
+
+.hr-gradient-75 {
+  --gradient-stop: 75%;
+}
+
+.hr-heavy {
+  --hr-height: 6px;
+}
+
+.hr-thick {
+  --hr-height: 3px;
+}
+
+.hr-medium {
+  --hr-height: 2px;
+}
+
+.hr-light {
+  --hr-height: 1px;
+}
+
 .nav-menu {
   display: block !important;
   top: 5rem;
