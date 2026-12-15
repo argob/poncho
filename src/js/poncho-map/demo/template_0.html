@@ -14,7 +14,8 @@
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet"
         href="https://capacita-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css?rfqjsh">
-    <link rel="stylesheet" href="../../../../dist/css/poncho.min.css" />
+    <link rel="stylesheet" href="https://qa3-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/poncho.min.css?v=1" />
+    <script src="https://qa3-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/js/poncho.min.js?v=1"></script>
 <style>
 @import url("https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css?t9wpy2");
 </style>
@@ -22,7 +23,7 @@
         Script para debug 
         Se reemplazan en producción por poncho.min.js
     -->
-    <script src="../../utils/char-map.js"></script>
+    <!-- <script src="../../utils/char-map.js"></script>
     <script src="../../utils/connect/connect.js"></script>
     <script src="../../utils/copy-to-clipboard/copy-to-clipboard.js"></script>
     <script src="../../utils/head-style/head-style.js"></script>
@@ -36,7 +37,7 @@
     <script src="../src/js/poncho-map-search.js"></script>
     <script src="../src/js/poncho-map-helpers.js"></script>
     <script src="../src/js/poncho-map-schema.js"></script>
-    <script src="../../gapi-sheet-data/gapi-sheet-data.js"></script>
+    <script src="../../gapi-sheet-data/gapi-sheet-data.js"></script> -->
     <!-- / Script para debug -->
 
     <link rel="stylesheet" href="./css/demo.css">
@@ -71,12 +72,11 @@ COPIAR DESDE ACÁ…
 <link href="https://mapa-ign.argentina.gob.ar/js/leaflet/leaflet.css" rel="stylesheet">
 <link href="https://mapa-ign.argentina.gob.ar/js/leaflet/MarkerCluster.css" rel="stylesheet">
 <link href="https://mapa-ign.argentina.gob.ar/js/leaflet/MarkerCluster.Default.css" rel="stylesheet">
-
 <script src="/profiles/argentinagobar/themes/contrib/poncho/js/poncho.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/axios@1.7.2/dist/axios.min.js"></script>
 <!-- / INCLUDE SCRIPTS -->
 
-<div class="container">
+
 <div class="row">
 <div class="col-md-12 m-b-1">
 
@@ -151,14 +151,13 @@ COPIAR DESDE ACÁ…
     const cssDefinitions = `.schedule {
         padding: .5em;
         background: var(--arg-gris-niebla);
-        border-radius: 9px;
+        border-radius: var(--radius-sm);
     }
-    /* Uso de modificador BEM */
     .schedule__mi-argentina {
         background: var(--arg-azul-50);
         background: rgb(255 255 255 / .85);
-        padding: .5em;c.erro
-        border-radius: 4px;
+        padding: .5em;
+        border-radius: var(--radius-xs);
         position: relative;
         font-size: smaller;
         box-shadow:1px 1px 6px rgb(0 0 0 / .2);
@@ -178,8 +177,7 @@ COPIAR DESDE ACÁ…
         top: 5px;
         aspect-ratio: 1;
         width: 30px;
-        border-bottom-left-radius: 4px;
-        border-radius: 3px;
+        border-radius: var(--radius-xs);
     }
     .pm-search-results__option .pm-search-result-option {
         background: transparent;
@@ -194,7 +192,7 @@ COPIAR DESDE ACÁ…
         right: 0px;
         top: 1px;
         display: flex;
-        border-radius: 4px;
+        border-radius: 3px;
         aspect-ratio: 1;
       width:40px;
         box-shadow: 1px 1px 3px rgb(0 0 0 / .2);
@@ -206,10 +204,13 @@ background: linear-gradient(157deg,rgba(53, 38, 195, 1) 0%, rgba(35, 21, 161, 1)
     headStyle('pm', cssDefinitions);
 </script>
 <script id="code_map">
+const loader = new PonchoMapLoader({scope: "ponchomap", close_delay: 500,});
+loader.load();
+
+
 var data = new Map();
 const gapi = new GapiSheetData();
-const loader = new PonchoMapLoader({scope: "ponchomap"});
-loader.load();
+
 
 const CONFIG_ENV = {
     development: {
@@ -261,7 +262,6 @@ function renderPD(){
 
 renderPD();
 
-
 function setMap(data){
     const gdata = data.get("pd");
     gdata.forEach((entry, i) => {
@@ -291,7 +291,7 @@ function setMap(data){
                 "border-bottom"
             ]
         },
-        // render_schema:false,
+        render_schema:true,
         error_reporting: 0,
         throw_exceptions: 0,
         template: template_punto_digital,
@@ -346,14 +346,18 @@ function setMap(data){
                     values: ["calle", "municipio_nombre", "provincia"],
                     separator: ", "
                 },
-            ]
+            ],
+            header_visibility: {
+                "estado_funcionamiento_custom": "hidden",
+                "horarios_custom": "sr-only"
+            }
         },
         headers: {
             telefono: "Teléfono del centro",
             email: "Correo electrónico",
             institucion: "Institución",
-            horarios_custom: "",
-            estado_funcionamiento_custom: "",
+            horarios_custom: "Horarios",
+            estado_funcionamiento_custom: "Estado de funcionamiento",
             horarios_miarg: "Horarios de validación de identidad MiArgentina",
         },
         open_maps: true,
@@ -370,22 +374,17 @@ function setMap(data){
                 show_legend: true,
                 all_options_text: "Todas las provincias"
             },
+            /*
             {
                 legend: "Valida identidad con Mi Argentina",
-                // field: ["miarg"],
-                // type: "radio",
                 fields: [
                     ["miarg", "Con validación MiArgentina", ["1"], "checked"],
-                    // ["miarg", "Sin validación", ["0"], "checked"],
                 ],
-                // fields: false,
-                // check_uncheck_all: true,
                 type: "select",
                 label: "Tipo",
                 show_label: false,
-                // show_legend: true,
-                // all_options_text: "Todos los estados"
             }
+            */
         ],
     };
 
@@ -415,6 +414,7 @@ function setMap(data){
     const mapSearch = new PonchoMapSearch(map, search_options);
     map.render();
     mapSearch.render();
+
     loader.close();
 }
 
