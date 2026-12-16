@@ -157,6 +157,12 @@ $brand-secundario: #3E5A7E !default;
 $brand-success: #2E7D33 !default;
 $brand-tomate: #EF5350 !default;
 $brand-uva: #6A1B99 !default;
+$brand-vatican-dark-yellow: #FFCC20 !default;
+$brand-vatican-gold: #A88D37 !default;
+$brand-vatican-grey: #515356 !default;
+$brand-vatican-light-grey: #BDBEC0 !default;
+$brand-vatican-red: #C9252C !default;
+$brand-vatican-yellow: #FFF200 !default;
 $brand-verde: #2E7D33 !default;
 $brand-verde-aloe: #4FBB73 !default;
 $brand-verde-azulado: #3B8681 !default;
@@ -323,6 +329,12 @@ $colores: ("amarillo", $brand-amarillo),
 ("success", $brand-success),
 ("tomate", $brand-tomate),
 ("uva", $brand-uva),
+("vatican-dark-yellow", $brand-vatican-dark-yellow),
+("vatican-gold", $brand-vatican-gold),
+("vatican-grey", $brand-vatican-grey),
+("vatican-light-grey", $brand-vatican-light-grey),
+("vatican-red", $brand-vatican-red),
+("vatican-yellow", $brand-vatican-yellow),
 ("verde", $brand-verde),
 ("verde-aloe", $brand-verde-aloe),
 ("verde-azulado", $brand-verde-azulado),
@@ -470,6 +482,12 @@ html {
 	--gna-verde-jade-150:#006666;
 	--gna-verde-aloe-150:#4FBB73;
 	--gna-verde-cemento-150:#B4BEBA;
+	--vatican-yellow-300:#FFF200;
+	--vatican-yellow-500:#FFCC20;
+	--vatican-black-400:#BDBEC0;
+	--vatican-black-700:#515356;
+	--vatican-gold-500:#A88D37;
+	--vatican-red-500:#C9252C;
 	--amarillo:#E7BA61;
 	--amarillo-intenso:#E7BA61;
 	--arandano:#C2185B;
@@ -620,6 +638,12 @@ html {
 	--success:#2E7D33;
 	--tomate:#EF5350;
 	--uva:#6A1B99;
+	--vatican-dark-yellow:#FFCC20;
+	--vatican-gold:#A88D37;
+	--vatican-grey:#515356;
+	--vatican-light-grey:#BDBEC0;
+	--vatican-red:#C9252C;
+	--vatican-yellow:#FFF200;
 	--verde:#2E7D33;
 	--verde-aloe:#4FBB73;
 	--verde-azulado:#3B8681;
@@ -632,3 +656,13 @@ html {
 	--warning:#E7BA61;
 	--white:#FFFFFF;
 }
+    
+$gradients: ("arg-azul", "arg-info"),
+("arg-azul", "arg-palta"),
+("arg-maiz", "arg-verdin"),
+("miarg-oscuro", "miarg-azul"),
+("arg-fucsia-800", "arg-fucsia-200"),
+("arg-naranja-700", "arg-naranja-200"),
+("arg-turquesa-900", "arg-turquesa-200"),
+("arg-azul", "miarg-azul");
+

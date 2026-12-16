@@ -646,8 +646,20 @@ const headersBackground = {
         "bg-mix-info-azul",
         "bg-mix-palta-azul",
         "bg-mix-azul-palta"
-    ]
+    ],
+
 };
+
+const ponchoGradients = [
+    ["arg-azul", "arg-info"],
+    ["arg-azul", "arg-palta"],
+    ["arg-maiz", "arg-verdin"],
+    ["miarg-oscuro", "miarg-azul"],
+    ["arg-fucsia-800", "arg-fucsia-200"],
+    ["arg-naranja-700", "arg-naranja-200"],
+    ["arg-turquesa-900", "arg-turquesa-200"],
+    ["arg-azul", "miarg-azul"]
+];
 
 /**
  * Variaciones de color
@@ -677,7 +689,7 @@ if (typeof Color !== 'undefined') {
 
 if (typeof exports !== "undefined") {
     module.exports = {
-        colorVariations, illustrationColors, headersBackground, color
+        colorVariations, illustrationColors, headersBackground, color, ponchoGradients
     };
 }
 
