@@ -1,0 +1,83 @@
+:root {
+    --shadow-color: 15 23 42;
+    /* RGB equivalente a slate-900 */
+
+    /* xs: micro-elevación (inputs, chips, bordes suaves) */
+    --shadow-xs:
+        0 1px 1px 0 rgb(var(--shadow-color) / 0.05);
+
+    /* sm: elevación baja (tarjetas en reposo, barras secundarias) */
+    --shadow-sm:
+        0 1px 2px 0 rgb(var(--shadow-color) / 0.05),
+        0 1px 3px 0 rgb(var(--shadow-color) / 0.08);
+
+    /* md: elevación media (hover en tarjetas, dropdowns, popovers) */
+    --shadow-md:
+        0 4px 6px -1px rgb(var(--shadow-color) / 0.08),
+        0 2px 4px -2px rgb(var(--shadow-color) / 0.05);
+
+    /* lg: elevación alta (drawers, menús flotantes grandes, alertas) */
+    --shadow-lg:
+        0 12px 24px -4px rgb(var(--shadow-color) / 0.14),
+        0 4px 8px -2px rgb(var(--shadow-color) / 0.06);
+
+    /* xlg: elevación máxima (modales principales, diálogos críticos) */
+    --shadow-xlg:
+        0 20px 38px -8px rgb(var(--shadow-color) / 0.2),
+        0 8px 16px -4px rgb(var(--shadow-color) / 0.08);
+}
+
+/* Clases base */
+.shadow-xs {
+    box-shadow: var(--shadow-xs);
+}
+
+.shadow-sm {
+    box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+    box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+    box-shadow: var(--shadow-lg);
+}
+
+.shadow-xlg {
+    box-shadow: var(--shadow-xlg);
+}
+
+.shadow-none {
+    box-shadow: none;
+}
+
+/* Transición opcional para elementos que cambian de nivel */
+.shadow-transition {
+    transition: box-shadow 180ms ease;
+}
+
+/* Variantes al hacer :hover */
+.hover\:shadow-xs:hover {
+    box-shadow: var(--shadow-xs);
+}
+
+.hover\:shadow-sm:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.hover\:shadow-md:hover {
+    box-shadow: var(--shadow-md);
+}
+
+.hover\:shadow-lg:hover {
+    box-shadow: var(--shadow-lg);
+}
+
+.hover\:shadow-xlg:hover {
+    box-shadow: var(--shadow-xlg);
+}
+
+.hover\:shadow-none:hover {
+    box-shadow: none;
+}
