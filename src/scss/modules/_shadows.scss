@@ -1,34 +1,32 @@
-$increment: .02;
-
+$increment: 0.05;
 :root {
-    --shadow-color: 0 0 0;
-    /* RGB negro puro */
+  --shadow-color: 0 0 0;
+  /* RGB negro puro */
 
-    /* xs: micro-elevación (inputs, chips, bordes suaves) */
-    --shadow-xs:
-        0.5px 1px 1px 0 rgb(var(--shadow-color) / #{.08 + $increment});
+  /* xs: micro-elevación (inputs, chips, bordes suaves) */
+  --shadow-xs: 
+      0px 1px 1px 0 rgb(var(--shadow-color) / #{0.04 + $increment});
 
-    /* sm: elevación baja (tarjetas en reposo, barras secundarias) */
-    --shadow-sm:
-        1px 1px 2px 0 rgb(var(--shadow-color) / #{.08 + $increment}),
-        1px 1px 3px 0 rgb(var(--shadow-color) / #{.12 + $increment} );
+  /* sm: elevación baja (tarjetas en reposo, barras secundarias) */
+  --shadow-sm:
+    0px 1px 3px 0 rgb(var(--shadow-color) / #{0.02 + $increment}),
+    0px 2px 6px 0 rgb(var(--shadow-color) / #{0.04 + $increment});
 
-    /* md: elevación media (hover en tarjetas, dropdowns, popovers) */
-    --shadow-md:
-        2px 4px 6px -1px rgb(var(--shadow-color) / #{.12 + $increment}),
-        1px 2px 4px -2px rgb(var(--shadow-color) / #{.08 + $increment});
+  /* md: elevación media (hover en tarjetas, dropdowns, popovers) */
+  --shadow-md:
+    0px 1px 8px -1px rgb(var(--shadow-color) / #{0.12 + $increment}),
+    0px 3px 8px -2px rgb(var(--shadow-color) / #{0.15 + $increment});
 
-    /* lg: elevación alta (drawers, menús flotantes grandes, alertas) */
-    --shadow-lg:
-        4px 12px 24px -4px rgb(var(--shadow-color) / #{.2 + $increment}),
-        2px 4px 8px -2px rgb(var(--shadow-color) / #{.1 + $increment});
+  /* lg: elevación alta (drawers, menús flotantes grandes, alertas) */
+  --shadow-lg:
+    0px 4px 24px -4px rgb(var(--shadow-color) / #{0.2 + $increment}),
+    0px 4px 8px -2px rgb(var(--shadow-color) / #{0.1 + $increment});
 
-    /* xlg: elevación máxima (modales principales, diálogos críticos) */
-    --shadow-xlg:
-        6px 20px 38px -8px rgb(var(--shadow-color) / #{.28 + $increment}),
-        3px 8px 16px -4px rgb(var(--shadow-color) / #{.12 + $increment});
+  /* xlg: elevación máxima (modales principales, diálogos críticos) */
+  --shadow-xlg:
+    0px 15px 38px -8px rgb(var(--shadow-color) / #{0.28 + $increment}),
+    0px 8px 16px -4px rgb(var(--shadow-color) / #{0.12 + $increment});
 }
-
 
 /* Clases base */
 .shadow-xs {
