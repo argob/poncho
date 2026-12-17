@@ -18043,23 +18043,23 @@ Cuando un elemento en inferior al breakpoint los caret cambian el tamaño
   /* RGB negro puro */
   /* xs: micro-elevación (inputs, chips, bordes suaves) */
   --shadow-xs:
-      0.5px 1px 1px 0 rgb(var(--shadow-color) / 0.13);
+      0.5px 1px 1px 0 rgb(var(--shadow-color) / 0.1);
   /* sm: elevación baja (tarjetas en reposo, barras secundarias) */
   --shadow-sm:
-      1px 1px 2px 0 rgb(var(--shadow-color) / 0.13),
-      1px 1px 3px 0 rgb(var(--shadow-color) / 0.17 );
+      1px 1px 2px 0 rgb(var(--shadow-color) / 0.1),
+      1px 1px 3px 0 rgb(var(--shadow-color) / 0.14 );
   /* md: elevación media (hover en tarjetas, dropdowns, popovers) */
   --shadow-md:
-      2px 4px 6px -1px rgb(var(--shadow-color) / 0.17),
-      1px 2px 4px -2px rgb(var(--shadow-color) / 0.13);
+      2px 4px 6px -1px rgb(var(--shadow-color) / 0.14),
+      1px 2px 4px -2px rgb(var(--shadow-color) / 0.1);
   /* lg: elevación alta (drawers, menús flotantes grandes, alertas) */
   --shadow-lg:
-      4px 12px 24px -4px rgb(var(--shadow-color) / 0.25),
-      2px 4px 8px -2px rgb(var(--shadow-color) / 0.15);
+      4px 12px 24px -4px rgb(var(--shadow-color) / 0.22),
+      2px 4px 8px -2px rgb(var(--shadow-color) / 0.12);
   /* xlg: elevación máxima (modales principales, diálogos críticos) */
   --shadow-xlg:
-      6px 20px 38px -8px rgb(var(--shadow-color) / 0.33),
-      3px 8px 16px -4px rgb(var(--shadow-color) / 0.17);
+      6px 20px 38px -8px rgb(var(--shadow-color) / 0.3),
+      3px 8px 16px -4px rgb(var(--shadow-color) / 0.14);
 }
 
 /* Clases base */
