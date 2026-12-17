@@ -8,15 +8,22 @@
         integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous">
         </script>
 
-    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+    <link 
+        rel="stylesheet" 
+        href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <link 
+        rel="stylesheet" 
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
         integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="stylesheet"
-        href="https://capacita-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css?rfqjsh">
-    <link rel="stylesheet" href="../../../../dist/css/poncho.min.css" />
+        crossorigin="anonymous" 
+        referrerpolicy="no-referrer" />
+    <link 
+        rel="stylesheet"
+        href="https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css">
+    <link 
+        rel="stylesheet" 
+        href="https://qa3-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/poncho.min.css" />
 <style>
-@import url("https://www.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css?t9wpy2");
 </style>
     <!-- 
         Script para debug 
@@ -151,19 +158,16 @@ COPIAR DESDE ACÁ…
     const cssDefinitions = `.schedule {
         padding: .5em;
         background: var(--arg-gris-niebla);
-        border-radius: 9px;
+        border-radius:  var(--radius-sm);
     }
     /* Uso de modificador BEM */
     .schedule__mi-argentina {
         background: var(--arg-azul-50);
         background: rgb(255 255 255 / .85);
-        padding: .5em;c.erro
-        border-radius: 4px;
+        padding: .5em;
+        border-radius: var(--radius-xs);
         position: relative;
         font-size: smaller;
-        box-shadow:1px 1px 6px rgb(0 0 0 / .2);
-    }
-    .schedule__mi-argentina dt {
         padding-right: 35px;
     }
     .schedule__mi-argentina__icon {
@@ -194,10 +198,9 @@ COPIAR DESDE ACÁ…
         right: 0px;
         top: 1px;
         display: flex;
-        border-radius: 4px;
+        border-radius: var(--radius-xs);
         aspect-ratio: 1;
       width:40px;
-        box-shadow: 1px 1px 3px rgb(0 0 0 / .2);
         justify-content: center;
         font-size: 60%;
         
@@ -291,7 +294,6 @@ function setMap(data){
                 "border-bottom"
             ]
         },
-        // render_schema:false,
         error_reporting: 0,
         throw_exceptions: 0,
         template: template_punto_digital,
@@ -312,14 +314,6 @@ function setMap(data){
         marker: (self, ele) => (ele.estado_funcionamiento == "3" ? 
                 "mandarina" : "azul"),
         header_icons:[
-            // {
-            //     key: "institucion",
-            //     css: `fa fa-institution ${iconColor}`
-            // },
-            // {
-            //     key: "ubicacion",
-            //     css: `fa icono-arg-marcador-ubicacion-2 ${iconColor}`
-            // },
             {
                 key: "email",
                 css: `fa fa-envelope ${iconColor}`
@@ -417,10 +411,6 @@ function setMap(data){
     mapSearch.render();
     loader.close();
 }
-
-
-
-
 </script>
 
 <!-- / SCRIPTS -->

@@ -158,7 +158,7 @@ const buildScheduleHTML = (scheduleList, currentDay, todayFragment) => {
 
         // Crear contenedor principal
         const scheduleDiv = document.createElement('div');
-        scheduleDiv.className = 'schedule';
+        scheduleDiv.className = 'schedule shadow-sm';
 
         const dl = document.createElement('dl');
         dl.className = 'm-b-0';
@@ -226,7 +226,7 @@ const buildScheduleHTML = (scheduleList, currentDay, todayFragment) => {
         // Sección Mi Argentina
         if (row.miarg == 1) {
             const miArgDiv = document.createElement('div');
-            miArgDiv.className = 'schedule__mi-argentina _border border-medium border-miarg-azul';
+            miArgDiv.className = 'schedule__mi-argentina shadow-xs shadow-transition hover:shadow-sm';
 
             const iconSpan = document.createElement('span');
             iconSpan.className = 'schedule__mi-argentina__icon';
