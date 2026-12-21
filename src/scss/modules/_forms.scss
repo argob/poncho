@@ -4,12 +4,12 @@ textarea {
     resize: vertical;
 }
 label {
-    font-weight: 600;
-    color: #707070 !important;
+    font-weight: $fw-normal;
+    color: var(--arg-negro-900);
     margin-bottom: 10px !important;
     font-size: 0.88em !important;
     &.control-label {
-        font-weight: 500;
+        font-weight: $fw-normal;
     }
     &.label-block {
         display: block;
@@ -19,7 +19,7 @@ label {
 legend {
     border-bottom: none;
     font-size: 0.88em;
-    font-weight: 500;
+    font-weight: $fw-normal;
     margin: 0;
 }
 
@@ -28,7 +28,7 @@ legend {
 }
 .help-block {
     font-size: 0.77em;
-    color: #707070;
+    color: var(--arg-negro-900);
     margin: 0.5rem 0;
 }
 
@@ -43,7 +43,7 @@ footer {
 
 legend,
 legend p {
-    font-size: 0.77em;
+    font-size: 0.88em;
 }
 
 form > fieldset > legend {
