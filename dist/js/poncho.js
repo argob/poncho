@@ -646,8 +646,20 @@ const headersBackground = {
         "bg-mix-info-azul",
         "bg-mix-palta-azul",
         "bg-mix-azul-palta"
-    ]
+    ],
+
 };
+
+const ponchoGradients = [
+    ["arg-azul", "arg-info"],
+    ["arg-azul", "arg-palta"],
+    ["arg-maiz", "arg-verdin"],
+    ["miarg-oscuro", "miarg-azul"],
+    ["arg-fucsia-800", "arg-fucsia-200"],
+    ["arg-naranja-700", "arg-naranja-200"],
+    ["arg-turquesa-900", "arg-turquesa-200"],
+    ["arg-azul", "miarg-azul"]
+];
 
 /**
  * Variaciones de color
@@ -677,7 +689,7 @@ if (typeof Color !== 'undefined') {
 
 if (typeof exports !== "undefined") {
     module.exports = {
-        colorVariations, illustrationColors, headersBackground, color
+        colorVariations, illustrationColors, headersBackground, color, ponchoGradients
     };
 }
 
@@ -1946,9 +1958,11 @@ if (typeof exports !== "undefined") {
   * @param {*} [value] - Valor opcional a asignar al elemento.
   * @param {string} eventType - Tipo de evento a disparar (ej. "input").
   * @param {number} [timeout=50] - Retraso en milisegundos.
+  * @param {Object} [eventOptions={}] - Opciones para el evento.
   * @returns {number|undefined} ID del temporizador o undefined si falla.
   */
-function triggerEvent(selector, value, eventType, timeout=50){
+function triggerEvent(selector, value, eventType, timeout=50, 
+                      eventOptions={}) {
     let element;
     if(selector instanceof Element){
         element = selector;
@@ -1972,14 +1986,29 @@ function triggerEvent(selector, value, eventType, timeout=50){
         return;
     }
 
+    if(typeof eventOptions !== "object" || eventOptions === null || 
+        Array.isArray(eventOptions)){
+        console.error(
+            "[triggerEvent]", 
+            "Debe incorporar un eventOptions válido (debe ser un objeto)."
+        );
+        return;
+    }
+
     return setTimeout(function(){
         if(value !== undefined){
             element.value = value;
         }
 
-        const event = new Event(eventType, { bubbles: true });
+        const event = new Event(eventType, eventOptions);
         element.dispatchEvent(event);
     }, timeout);
+}
+
+
+
+if (typeof exports !== "undefined") {
+    module.exports = { triggerEvent };
 }
 
 /**
@@ -4990,6 +5019,8 @@ function ponchoChart(opt) {
             "Stacked Bar": "bar",
             Mixed: "mixed",
             HeatMap: "heatmap",
+            TreeMap: "treemap",
+            MixedStacked: "mixedStacked",
             default: ""
         };
         return (options[tipo] || options["default"]);
@@ -5081,7 +5112,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }]
                 }
             }
@@ -5132,7 +5169,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }]
                 }
             }
@@ -5183,7 +5226,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     xAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }]
                 }
             }
@@ -5225,7 +5274,13 @@ function ponchoChart(opt) {
                 maintainAspectRatio: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }],
                 },
             }
@@ -5268,7 +5323,13 @@ function ponchoChart(opt) {
                 maintainAspectRatio: true,
                 scales: {
                     xAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero }
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        }
                     }],
                 },
             }
@@ -5309,7 +5370,13 @@ function ponchoChart(opt) {
                 responsive: true,
                 scales: {
                     yAxes: [{
-                        ticks: { beginAtZero: empiezaYenCero },
+                        ticks: {
+                            beginAtZero: empiezaYenCero,
+                            // agrego separador de miles
+                            callback: function(value, index, ticks) {
+                                return value.toLocaleString("es-AR");
+                            }
+                        },
                         stacked: true,
                     }],
                     xAxes: [{ stacked: true }],
@@ -5388,7 +5455,7 @@ function ponchoChart(opt) {
                                     if (indice == 1 || indice == 2) {
                                         text = "%";
                                     }
-                                    return value + text;
+                                    return value.toLocaleString("es-AR") + text;
                                 }
                             },
                             scaleLabel: {
@@ -5408,7 +5475,7 @@ function ponchoChart(opt) {
                                     if (indice == 0 || indice == 2) {
                                         text = "%";
                                     }
-                                    return value + text;
+                                    return value.toLocaleString("es-AR") + text;
                                 }
                             },
                             scaleLabel: {
@@ -5506,6 +5573,244 @@ function ponchoChart(opt) {
         );
         for (let i = 0; i < collection.length; i++) {
             collection[i].style.display = "none";
+        }
+    }
+
+    /**
+     * Renderiza un mapa de arbol (treemap) con ApexCharts.
+     *
+     * @param {Array}   datos            Series de ApexCharts.
+     * @param {string}  idGrafico        ID del elemento contenedor.
+     */
+    function graficoTreeMap(datos, idGrafico) {
+        const $grafica = document.getElementById(idGrafico);
+
+       //calculo porcentaje sobre total
+        var total = 0;
+        datos.forEach(function(item) {
+          var number = Number(item.y);
+          total = total + number;
+        })
+
+        var porcentajes = [];
+        datos.forEach(function(item) {
+          var number = Number(item.y);
+          var porcent = (number * 100) / total;
+          porcentajes.push(porcent);
+        })
+
+        var options = {
+          series: [
+            {
+                data: datos,
+            }
+          ],
+          legend: {
+            show: false,
+          },
+          chart: {
+            height: 650,
+            type: "treemap",
+          },
+           tooltip: {
+                custom: function({
+                    series, seriesIndex, dataPointIndex, w
+                }) {
+                    var value = series[seriesIndex][dataPointIndex];
+                    const seriesName = w.globals.seriesNames[seriesIndex];
+                    var data = w.globals.initialSeries[seriesIndex].data[dataPointIndex];
+                    const color = data.fillColor;
+                    var numero = porcentajes[dataPointIndex];
+                    var numeroForma = numeroFormateado(numero);
+                    //chequeo variable para mostrar porcentaje sobre el total
+                    if (opt.mostrarPorcentajeSobreTotal !== undefined && opt.mostrarPorcentajeSobreTotal === 'si'){
+                       return `
+                        <div class="apx-custom-tooltip" style="border-left: 10px solid ${color};">
+                          <div class="apx-tooltip-header">
+                            <span class="apx-tooltip-dot" style="background-color: ${color};"> </span>
+                            <span>${data.x}: <strong>${data.y}</strong> - ${numeroForma}%</span>
+                          </div>
+                        </div>
+                      `;
+                    } else {
+                        return `
+                        <div class="apx-custom-tooltip" style="border-left: 10px solid ${color};">
+                          <div class="apx-tooltip-header">
+                            <span class="apx-tooltip-dot" style="background-color: ${color};"> </span>
+                            <span>${data.x}: <strong>${data.y}</strong></span>
+                          </div>
+                        </div>
+                      `;
+                    }
+                }
+            },
+        };
+
+        var chart = new ApexCharts($grafica, options);
+        chart.render();
+
+        const collection = document.getElementsByClassName(
+            "apexcharts-toolbar"
+        );
+        for (let i = 0; i < collection.length; i++) {
+            collection[i].style.display = "none";
+        }
+    }
+
+     /**
+     * Renderiza un grafico mixed stacked, combina stacked bar con line, con Chart.js.
+     *
+     * @param {Array}   datos            Datasets de Chart.js con yAxisID.
+     * @param {string}  idGrafico        ID del elemento contenedor.
+     * @param {Array}   etiquetas        Etiquetas del eje X.
+     * @param {string}  porcentajeEje    indica el o los ejes y que llevan porcentaje.
+     * @param {string}  ejeYderecho      indica si el eje y derecho se muestra o no.
+     */
+    function graficoMixedStacked(datos, idGrafico, etiquetas, porcentajeEje, ejeYderecho){
+        var barChartData = {
+            datasets: datos
+        };
+
+        var indexPorcentaje = 0;
+        if (porcentajeEje !== undefined && porcentajeEje.length > 0){
+            indexPorcentaje = porcentajeEje.split('-')[1].substring(1);
+            indexPorcentaje = indexPorcentaje - 1;
+        }
+
+        if (ejeYderecho !== undefined && ejeYderecho === 'si'){
+            const chart = new Chart(document.getElementById(idGrafico),  {
+                type: 'bar',
+                labels: etiquetas,
+                data: barChartData,
+                options: {
+                    responsive: true,
+                    tooltips: {
+                      mode: "label",
+                      intersect: false,
+                      enabled: true,
+                       callbacks: {
+                            label: function(tooltipItem, data) {
+                                 var xLabel = data.datasets[tooltipItem.datasetIndex].label;
+                                 var yLabel = tooltipItem.yLabel;
+                                 if (tooltipItem.datasetIndex == indexPorcentaje) return xLabel + ': ' + yLabel + '%';
+                                 else return xLabel + ': ' + yLabel.toLocaleString("es-AR");
+                            }
+                        }
+                    },
+                    elements: {
+                        line: {
+                            fill: false
+                        }
+                    },
+                    scales: {
+                        xAxes: [{
+                            display: true,
+                            gridLines: {
+                                display: false
+                            },
+                            labels: etiquetas,
+                            stacked: true,
+                        }],
+                        yAxes: [{
+                            type: "linear",
+                            display: true,
+                            position: "left",
+                            id: "y-axis-1",
+                            gridLines:{
+                                display: false
+                            },
+                            labels: {
+                                show:true,
+
+                            },
+                            stacked: true,
+                            ticks: {
+                                // agrego separador de miles
+                                callback: function(value, index, ticks) {
+                                    return value.toLocaleString("es-AR");
+                                }
+                            }
+                        }, {
+                            type: "linear",
+                            display: true,
+                            position: "right",
+                            id: "y-axis-2",
+                            gridLines:{
+                                display: false
+                            },
+                            labels: {
+                                show:true,
+
+                            },
+                            stacked: true,
+                            ticks: {
+                                // agrego %
+                                callback: function(value, index, ticks) {
+                                    if (indexPorcentaje !== 0) return value + '%';
+                                    else return value;
+                                }
+                            }
+                        }],
+                    }
+                }
+            });
+        } else {
+            const chart = new Chart(document.getElementById(idGrafico),  {
+                type: 'bar',
+                labels: etiquetas,
+                data: barChartData,
+                options: {
+                    responsive: true,
+                    tooltips: {
+                      mode: "label",
+                      intersect: false,
+                      enabled: true,
+                       callbacks: {
+                            label: function(tooltipItem, data) {
+                                 var xLabel = data.datasets[tooltipItem.datasetIndex].label;
+                                 var yLabel = tooltipItem.yLabel;
+                                 if (tooltipItem.datasetIndex+1 !== indexPorcentaje) return xLabel + ': ' + yLabel.toLocaleString("es-AR");
+                                 else return xLabel + ': ' + yLabel + '%';
+                            }
+                        }
+                    },
+                    elements: {
+                        line: {
+                            fill: false
+                        }
+                    },
+                    scales: {
+                        xAxes: [{
+                            display: true,
+                            gridLines: {
+                                display: false
+                            },
+                            labels: etiquetas,
+                            stacked: true,
+                        }],
+                        yAxes: [{
+                            type: "linear",
+                            display: true,
+                            position: "left",
+                            id: "y-axis-1",
+                            gridLines:{
+                                display: false
+                            },
+                            labels: {
+                                show:true,
+
+                            },
+                            stacked: true,
+                            ticks: {
+                                // agrego separador de miles
+                                callback: function(value, index, ticks) {
+                                    return value.toLocaleString("es-AR");
+                                }
+                            }
+                        }],
+                    }
+                }
+            });
         }
     }
 
@@ -5663,7 +5968,7 @@ function ponchoChart(opt) {
                     valores[pos] = [];
                     colores.push(result.groups.color);
 
-                    if (tipoGrafico == "mixed") {
+                    if (tipoGrafico == "mixed" || tipoGrafico == "mixedStacked") {
                         if (graphType) {
                             if (
                                 graphType == "barra" ||
@@ -5918,6 +6223,18 @@ function ponchoChart(opt) {
                     intersect: false,
                 };
             } else if (tipoGrafico == "pie") {
+                //calculo porcentaje sobre total
+                var total = 0;
+                datos.forEach(function(item) {
+                  var number = Number(item);
+                  total = total + number;
+                })
+                var porcentajes = [];
+                datos.forEach(function(item) {
+                  var number = Number(item);
+                  var porcent = (number * 100) / total;
+                  porcentajes.push(porcent);
+                })
                 toltips = {
                     enabled: true,
                     callbacks: {
@@ -5926,8 +6243,16 @@ function ponchoChart(opt) {
                                 tooltipItem.datasetIndex
                             ].data[tooltipItem.index];
                             value = numeroFormateado(value);
-                            return data["labels"][tooltipItem.index] +
-                                ": " + value;
+                            //chequeo variable para mostrar porcentaje sobre el total
+                            if (opt.mostrarPorcentajeSobreTotal !== undefined && opt.mostrarPorcentajeSobreTotal === 'si'){
+                                var numero = porcentajes[tooltipItem.index];
+                                var numeroForma = numeroFormateado(numero);
+                                return data["labels"][tooltipItem.index] +
+                                    ": " + value + ' - ' + numeroForma + '%';
+                            } else {
+                                return data["labels"][tooltipItem.index] +
+                                    ": " + value;
+                            }
                         }
                     }
                 };
@@ -6238,6 +6563,48 @@ function ponchoChart(opt) {
                                         fill: false,
                                     };
                                 }
+                            } else if (opt.tipoGrafico == 'TreeMap'){
+                                //construyo datasets
+                                var dataset = {
+                                    x: columnas[indiceColor],
+                                    y: datos[0],
+                                    fillColor: codigosColores[indiceColor],
+                                };
+
+                            } else if (opt.tipoGrafico == 'MixedStacked'){
+                                let axisId = 'y-axis-1';
+                                if (indiceColor === tipoGraficosMixed.length - 1) axisId = 'y-axis-2';
+
+                                let tipo = 'bar';
+                                let orden = 2;
+                                if (tipoGraficosMixed[indiceColor] === 'linea') {
+                                    orden = 1;
+                                    tipo = 'line';
+                                }
+
+                                //construyo datasets
+                                if (opt.ejeYderecho !== undefined && opt.ejeYderecho === 'si'){
+                                    var dataset = {
+                                        label: columnas[indiceColor],
+                                        data: datos,
+                                        borderColor: codigosColores[indiceColor],
+                                        backgroundColor: codigosColores[indiceColor],
+                                        fill: false,
+                                        type: tipo,
+                                        yAxisID: axisId,
+                                        order: orden
+                                    };
+                                } else {
+                                    var dataset = {
+                                        label: columnas[indiceColor],
+                                        data: datos,
+                                        borderColor: codigosColores[indiceColor],
+                                        backgroundColor: codigosColores[indiceColor],
+                                        fill: false,
+                                        type: tipo,
+                                        order: orden
+                                    };
+                                }
                             }
 
                             datasets.push(dataset);
@@ -6283,6 +6650,10 @@ function ponchoChart(opt) {
                         opt.idComponenteGrafico, opt.ejeYenCero,
                         posicionLeyendas, toltips, mostrarLeyendas
                     );
+                }  else if (opt.tipoGrafico == 'TreeMap') {
+                    graficoTreeMap(datasets, opt.idComponenteGrafico);
+                } else if (opt.tipoGrafico == 'MixedStacked') {
+                    graficoMixedStacked(datasets, opt.idComponenteGrafico, etiquetas, opt.porcentajesMixed, opt.ejeYderecho);
                 } else {
                     graficoComplejo(
                         etiquetas, tipoGrafico, datasets,
@@ -6301,7 +6672,6 @@ function ponchoChart(opt) {
         }
     }
 }
-
 
 /**
  * PONCHO MAP
@@ -6731,7 +7101,6 @@ class PonchoMap {
             ...defaults.template_structure,
             ...options.template_structure
         };
-        this.hiddenHeaders = this._hiddenTemplateHeader();
         this.debug = opts.debug;
         this.render_schema = Boolean(opts.render_schema);
         this.template_innerhtml = opts.template_innerhtml;
@@ -6779,6 +7148,7 @@ class PonchoMap {
         this.selected_marker;
         this.scope_selector = `[data-scope="${this.scope}"]`;
         this.scope_sufix = `--${this.scope}`;
+        this.headersVisibility = this._getHeadersVisibility();
         this.content_selector = (opts.content_selector ?
                 opts.content_selector : `.js-content${this.scope_sufix}`);
         this.content_outside = (this.content_selector !==
@@ -6951,7 +7321,7 @@ class PonchoMap {
      * Versión poncho
      */
     get version(){
-        return "2.2.6";
+        return "2.2.8";
     }
 
 
@@ -7137,6 +7507,53 @@ class PonchoMap {
             return false;
         }
         return Object.keys(obj).length === 0;
+    }
+
+
+    /**
+     * Valida si un valor es un `float` finito válido, aceptando tanto 
+     * valores de tipo `number` como cadenas de texto (`string`).
+     *
+     * @param {number|string} value - Valor a validar.
+     * @param {Object} [options] - Opciones de formato para cadenas de texto.
+     * @param {boolean} [options.allowComma=false] - Si es `true`, permite 
+     * coma `,` como separador decimal.
+     * @param {boolean} [options.allowExponential=false] - Si es `true`, 
+     * permite notación científica (p. ej. `1e-5` o `2.5E+3`).
+     * @returns {boolean} `true` si el valor representa un número flotante 
+     * finito válido; en caso contrario, `false`.
+     *
+     * @example
+     * isValidFloat(60.1731); // true
+     * isValidFloat("60.1731"); // true
+     * isValidFloat("60,1731", { allowComma: true }); // true
+     * isValidFloat("1.5e2", { allowExponential: true }); // true
+     * isValidFloat("60.1731.2095"); // false
+     * isValidFloat(NaN); // false
+     */
+    isValidFloat(value, {allowComma=false, allowExponential=false} = {}) {
+        if (typeof value === "number") {
+            return Number.isFinite(value);
+        }
+
+        if (typeof value !== "string") {
+            return false;
+        }
+
+        const trimmed = value.trim();
+        if (!trimmed) return false;
+
+        const normalized = allowComma ? trimmed.replace(",", ".") : trimmed;
+
+        const pattern = allowExponential
+            ? /^[+-]?(\d+(\.\d*)?|\.\d+)([eE][+-]?\d+)?$/
+            : /^[+-]?(\d+(\.\d*)?|\.\d+)$/;
+
+        if (!pattern.test(normalized)) {
+            return false;
+        }
+
+        return Number.isFinite(Number(normalized));
     }
 
 
@@ -8131,9 +8548,25 @@ class PonchoMap {
      * falso en caso contrario.
      */
     validateCoordinates(latitude, longitude) {
-        // Validar que los parámetros no sean null, undefined, o strings vacíos
+        // Validar que los parámetros no sean null, undefined, o 
+        // strings vacíos
         if (latitude == null || longitude == null ||
             latitude === '' || longitude === '') {
+            return false;
+        }
+
+        // Validar que los parámetros sean números o strings
+        if (!this.isValidFloat(latitude)){
+            this.logger.error(
+                '[isValidFloat]', `Número inválido para latitud: ${latitude}`
+            );    
+            return false;
+        } 
+        
+        if(!this.isValidFloat(longitude)) {
+            this.logger.error(
+                '[isValidFloat]', `Número inválido para longitud: ${longitude}`
+            );    
             return false;
         }
 
@@ -8146,7 +8579,7 @@ class PonchoMap {
         // Verificar que sean números válidos (no NaN ni Infinity)
         if (!Number.isFinite(lat) || !Number.isFinite(lng)) {
             return false;
-        }
+        }   
 
         // Validar rango de latitud: -90 a 90 grados
         const isValidLatitude = (lat >= -90 && lat <= 90);
@@ -8260,7 +8693,7 @@ class PonchoMap {
             type = "danger";
         }
 
-        const { scope_sufix, scope_selector, error_reporting, throw_exceptions, map_selector } = this;
+        const {scope, scope_sufix, scope_selector, error_reporting, throw_exceptions, map_selector } = this;
         const logContainerId = `log-container${scope_sufix}`;
 
         // Contenedor de errores
@@ -8269,6 +8702,7 @@ class PonchoMap {
             logContainer = document.createElement("div");
             logContainer.role = "alert";
             logContainer.id = logContainerId;
+            logContainer.classList.add("poncho-map--log-container");
 
             // Ubico el contenedor de logs antes del mapa
             const node = document.querySelector(`${scope_selector}.poncho-map`);
@@ -8276,7 +8710,7 @@ class PonchoMap {
                 node.parentNode.insertBefore(logContainer, node);
             }
         }
-        logContainer.textContent = ""; // Más rápido que innerHTML = ""
+        // logContainer.textContent = ""; // Más rápido que innerHTML = ""
 
         // Contenedor de alerta
         const container = document.createElement("div");
@@ -8369,26 +8803,31 @@ class PonchoMap {
 
         const latitude = entry[this.latitude];
         const longitude = entry[this.longitude];
-        
+
         if(!this.validateCoordinates(latitude, longitude)){
             this.showAlert(
                 {
-                    title: `El documento JSON contiene errores en la definición de `
-                        + `latitud y longitud.`,
+                    title: `El documento JSON contiene errores en la `
+                        + `definición de latitud y longitud, por lo que el `
+                        + `punto fue removido del mapa.`,
                     messages: [
                         `Corrobore que los valores de las claves para `
                             + `<code>latitud</code> `
                             + `(${this.latitude}) y <code>longitud</code> `
                             + `(${this.longitude}), no estén vacíos.`,
+                        "Revise que los valores de georreferencia tengan una sintaxis apropiada.",
                         "Revise que el separador de decimales sea un punto y no una coma.",
-                        "Verifque que los rangos de latitud y longitud sean correctos."
+                        "Verifque que los rangos de latitud y longitud sean correctos.",
                     ],
                     terminal: entry
                 },
-                "warning"
+                "danger"
             ); 
+
+            return;
         };
 
+        // Remuevo las claves de latitud y longitud del objeto de properties
         delete entry[this.latitude];
         delete entry[this.longitude];
 
@@ -8420,7 +8859,7 @@ class PonchoMap {
      * @returns {object}
      */
     features = (entries) => {
-        return entries.map(this.feature);
+        return entries.map(this.feature).filter(Boolean);
     };
 
 
@@ -9568,27 +10007,121 @@ class PonchoMap {
 
 
     /**
-     * Obtiene un listado de keys que deben ocultarse en el 
-     * encabezado del slider.
-     * 
-     * @summary Evalúa la configuración de `template_structure.mixing` y
-     * retorna un array con las keys de los elementos que tienen la propiedad
-     * `hide_header` establecida en `true`.         
-     * @returns {Array}
+     * Calcula el modo de visibilidad de cada encabezado del slider.
+     *
+     * @summary Reúne en un `Map` la visibilidad de cada key de
+     * `template_structure.header_visibility` y las keys de
+     * `template_structure.mixing` con `hide_header: true`, que siempre
+     * quedan como `"hidden"`. Las claves de `header_visibility` con un valor
+     * fuera de `"hidden"`, `"sr-only"` o `"visible"` (o que no sean strings)
+     * se descartan y muestran una alerta de advertencia. Las keys vacías se
+     * ignoran. Las keys no listadas no aparecen en el
+     * `Map`; se asumen `"visible"`.
+     *
+     * Modos:
+     * - `"hidden"`: no se ve ni se lee (`display: none`).
+     * - `"sr-only"`: solo lo leen los lectores de pantalla.
+     * - `"visible"`: comportamiento normal.
+     *
+     * @example
+     * // template_structure
+     * {
+     *     header_visibility: {
+     *         "areas": "hidden",     // No se ve ni se lee
+     *         "tipo_obra": "sr-only", // Solo lectores de pantalla
+     *         "distrito": "visible"   // Comportamiento normal
+     *     },
+     *     mixing: [
+     *         { key: "barrio", hide_header: true } // → "hidden"
+     *     ]
+     * }
+     * // Resultado: Map { "areas" => "hidden", "tipo_obra" => "sr-only",
+     * //                  "distrito" => "visible", "barrio" => "hidden" }
+     *
+     * @returns {Map<string, ("hidden"|"sr-only"|"visible")>} Mapa de
+     * key → modo de visibilidad. Se asigna a `this.headersVisibility`.
      */
-    _hiddenTemplateHeader = () => {
-        const mixing = this.template_structure?.mixing;
-        if(!mixing){
-            return [];
+    _getHeadersVisibility = () => {
+        const validVisibilityValues = ["hidden", "sr-only", "visible"];
+        const { 
+            header_visibility: headerVisibility, 
+            mixing 
+        } = this.template_structure ?? {};
+
+        const keysVisibility = new Map;
+
+        const _showAlert = (key, keyValue) => {
+            this.showAlert(
+                {
+                    title: "Valor inválido",
+                    messages: [
+                        "El valor de la clave «" + key 
+                        + "» en <code>template_structure."
+                        + "header_visibility</code> debe ser uno "
+                        + "de los siguientes: " 
+                        + validVisibilityValues.join(", ")
+                    ],
+                    terminal: `{'${key}': '${keyValue}'}`
+                },
+                "danger"
+            );
         }
 
-        const hidden = [];
-        for(const m of mixing){
-            if(m?.hide_header === true && m.key){
-                hidden.push(m.key);
+        if(Array.isArray(mixing)){
+            for(const mix of mixing){
+                if(!mix.hasOwnProperty("header_visibility")){
+                    continue;
+                } 
+                if(validVisibilityValues.includes(mix?.header_visibility)){
+                    keysVisibility.set(mix.key, mix.header_visibility);
+                } else {
+                    _showAlert(mix.key, mix.header_visibility);
+                }
             }
         }
-        return hidden;
+
+        // Tiene precedencia sobre claves definidas en mixing
+        if(
+            this.isObject(headerVisibility) && 
+            !this.isEmptyObject(headerVisibility)
+        ){
+            
+            for(let key of Object.keys(headerVisibility)){
+                if(key.trim() === ""){
+                    continue;
+                }
+
+                if(keysVisibility.has(key)){
+                    this.showAlert(
+                        {
+                            title: "Clave duplicada",
+                            messages: [
+                                "La clave «" + key 
+                                + "» está definida en "
+                                + "<code>template_structure."
+                                + "header_visibility</code> "
+                                + "y en <code>template_structure.mixing</code>"
+                            ],
+                            terminal: `{'${key}'}`
+                        },
+                        "warning"
+                    );
+                }
+
+                const rawValue = headerVisibility[key];
+                const keyValue = (typeof rawValue === "string" ? 
+                        rawValue.trim() : rawValue);
+                const isValidKey = validVisibilityValues.includes(keyValue);
+                if(isValidKey){
+                    keysVisibility.set(key, keyValue);
+                } else {
+                    _showAlert(key, keyValue);
+                }
+            }
+            
+        }
+
+        return keysVisibility;
     }
 
 
@@ -9839,10 +10372,16 @@ class PonchoMap {
                 definition.textContent = row[key];
             }
 
-            if(this.hiddenHeaders.includes(key)){
-                term.setAttribute("aria-hidden", "true");
-                term.classList.add("pm-visually-hidden");
-            }
+            this.headersVisibility.keys().forEach(hiddenKey => {
+                if(hiddenKey === key){
+                    const visibility = this.headersVisibility.get(hiddenKey);
+                    if(visibility === "hidden"){
+                        term.style.display = "none";
+                    } else if(visibility === "sr-only"){
+                        term.classList.add("pm-visually-hidden");
+                    }
+                }
+            });
 
             if(this.header(key) != ""){
                 definitions.appendChild(term);

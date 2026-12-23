@@ -8,7 +8,7 @@
 */
 @import "main";
 /* Form-type *
-   ======================================================================== 
+    ======================================================================== 
 */
 
 .form-type-date .form-inline {
@@ -145,7 +145,7 @@ fieldset.panel.collapsible .panel-body .form-group > label.control-label {
 
 /* Fix labels en input radios de formularios */
 .form-radios label {
-    font-weight: 400;
+    font-weight: $fw-normal;
 }
 
 /* Fix para centrar iconos en Argentina.gob.ar */

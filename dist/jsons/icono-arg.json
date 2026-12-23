@@ -2407,6 +2407,11 @@
       },
     
       {
+        "nombre": "hisopo-hisopado",
+        "clase": "icono-arg-hisopo-hisopado"
+      },
+    
+      {
         "nombre": "hogar-y-familia",
         "clase": "icono-arg-hogar-y-familia"
       },
