@@ -15,7 +15,6 @@
     <link rel="stylesheet"
         href="https://capacita-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css?rfqjsh">
     <link rel="stylesheet" href="../../../../dist/css/poncho.min.css" />
-    <script src="../../mapa-argentina/demo/js/demo.js"></script>    
     <!-- 
         Script para debug 
         Se reemplazan en producción por poncho.min.js
@@ -105,14 +104,6 @@ COPIAR DESDE ACÁ…
             </div>
         </div>
         <!-- / PONCHO MAP -->
-
-        <!-- DEBUGGER -->
-        <div 
-            data-code-from="code_map" 
-            class="m-y-2" 
-            data-title="Código para el mapa">
-        </div>
-        <!-- / DEBUGGER -->
 
         </div>
     </div>
@@ -280,5 +271,26 @@ loader.load();
 })();
 </script>
 <!-- / SCRIPTS -->
+
+<!-- SHOW CODE -->
+<div class="container">
+    <div class="row m-y-2">
+        <div class="col-md-12">
+            <div 
+                data-code-from="code_map" 
+                data-title="Código para el mapa">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- / SHOW CODE -->
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
 </body>
 </html>

@@ -44,14 +44,11 @@
 </head>
 <body>
 
-    <div class="demo-nav container">
-        <ul class="demo-menu">
-            <li><a href="./">Inicio</a></li>
-        </ul>
-
-          
-
-    </div>
+<div class="demo-nav container">
+    <ul class="demo-menu">
+        <li><a href="./">Inicio</a></li>
+    </ul>
+</div>
 
 <!-- 
 MAPA CON BUSCADOR FILTRO  
@@ -102,17 +99,6 @@ COPIAR DESDE ACÁ…
 </div>
     </div>
 </div>
-
-
-<div class="container">
-    <div class="row m-y-2">
-        <div class="col-md-12">
-                        <div data-code-from="code_map" data-title="Código para el mapa"></div>
-            <div data-code-from="code_styles" data-title="Código CSS"></div>
-        </div>
-    </div>
-</div>
-    <script src="../../mapa-argentina/demo/js/demo.js"></script>
 
 <!-- INCLUDE SCRIPTS -->
 <script src="https://www.argentina.gob.ar/sites/default/files/ponchotable/showdown.js"></script>
@@ -268,5 +254,27 @@ loader.load();
 })();
 </script>
 <!-- / SCRIPTS -->
+
+
+<!-- SHOW CODE -->
+<div class="container">
+    <div class="row m-y-2">
+        <div class="col-md-12">
+            <div 
+                data-code-from="code_map" 
+                data-title="Código para el mapa">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- / SHOW CODE -->
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
 </body>
 </html>

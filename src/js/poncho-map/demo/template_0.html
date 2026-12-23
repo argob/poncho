@@ -130,21 +130,12 @@ COPIAR DESDE ACÁ…
     </div>
     <!-- / PONCHO MAP -->
 
+
+
+
 </div>  
 </div>
 </div>
-
-<!-- SHOW CODE -->
-<div class="container">
-    <div class="row m-y-2">
-        <div class="col-md-12">
-            <div data-code-from="code_map" data-title="Código para el mapa"></div>
-        </div>
-    </div>
-</div>
-<script src="../../mapa-argentina/demo/js/demo.js"></script>
-<!-- / SHOW CODE -->
-
 
 <!-- SCRIPTS -->
 <script>
@@ -196,12 +187,11 @@ COPIAR DESDE ACÁ…
         display: flex;
         border-radius: 4px;
         aspect-ratio: 1;
-      width:40px;
+        width:40px;
         box-shadow: 1px 1px 3px rgb(0 0 0 / .2);
         justify-content: center;
         font-size: 60%;
-        
-background: linear-gradient(157deg,rgba(53, 38, 195, 1) 0%, rgba(35, 21, 161, 1) 100%);
+        background: linear-gradient(157deg,rgba(53, 38, 195, 1) 0%, rgba(35, 21, 161, 1) 100%);
     }`;
     headStyle('pm', cssDefinitions);
 </script>
@@ -422,7 +412,28 @@ function setMap(data){
 
 
 </script>
-
 <!-- / SCRIPTS -->
+
+<!-- SHOW CODE -->
+<div class="container" id="code_2">
+    <div class="row m-y-2">
+        <div class="col-md-12">
+            <div 
+                data-code-from="code_map" 
+                data-title="Código para el mapa">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- / SHOW CODE -->
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
+
 </body>
 </html>
