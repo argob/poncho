@@ -80,7 +80,7 @@ COPIAR DESDE ACÁ…
 <div class="poncho-map" data-scope="poncho-map">
     <div
         class="leaflet-container leaflet-touch leaflet-fade-anim 
-              leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
+               leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
         id="map"
         style="height: 600px; width: 100%;"
         tabindex="0">
@@ -101,7 +101,7 @@ COPIAR DESDE ACÁ…
 <!-- / INCLUDE SCRIPTS -->
 
 <!-- SCRIPTS -->
-<script>
+<script id="code_map">
     // init
     var poncho_filter;
     (async() => {
@@ -150,7 +150,8 @@ COPIAR DESDE ACÁ…
                     fields: false
                 },
                 {
-                    legend: "Filtrar por categoría",
+                    legend: "Filtrar por provincia",
+                    type: "select",
                     field: ["filtro-provincia", "checked"],
                     fields: false
                 },
@@ -177,7 +178,26 @@ COPIAR DESDE ACÁ…
 </script>
 <!-- / SCRIPTS -->
 
-
+<!-- SHOW CODE -->
+<div class="container" id="code_2">
+    <div class="row m-y-2">
+        <div class="col-md-12">
+            <div 
+                data-code-from="code_map" 
+                data-title="Código para el mapa">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- / SHOW CODE -->
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
 </body>
 </html>
 

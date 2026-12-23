@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="es" dir="ltr">
+<head>
+    <link rel="profile" href="http://www.w3.org/1999/xhtml/vocab" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous">
+        </script>
+
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.css"
+        integrity="sha512-5A8nwdMOWrSz20fDsjczgUidUBR8liPYU+WymTZP1lmY9G6Oc7HlZv156XqnsgNUzTyMefFTcsFH/tnJE/+xBg=="
+        crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet"
+        href="https://capacita-back.argentina.gob.ar/profiles/argentinagobar/themes/contrib/poncho/css/icono-arg.css?rfqjsh">
+    <link rel="stylesheet" href="../../../../dist/css/poncho.min.css" />
+    <link rel="stylesheet" href="./data/template-15/css/main.css" />
+    <!-- 
+        Script para debug 
+        Se reemplazan en producción por poncho.min.js
+    -->
+    <script src="../../utils/char-map.js"></script>
+    <script src="../../utils/connect/connect.js"></script>
+    <script src="../../utils/copy-to-clipboard/copy-to-clipboard.js"></script>
+    <script src="../../utils/head-style/head-style.js"></script>
+    <script src="../../utils/replace-special-chars/replace-special-chars.js"></script>
+    <script src="../../utils/slugify/slugify.js"></script>
+    <script src="../../utils/to-title-case/to-title-case.js"></script>
+    <script src="../../utils/secure-html/secure-html.js"></script>
+    <script src="../src/js/poncho-map.js"></script>
+    <script src="../src/js/poncho-map-filter.js"></script>
+    <script src="../src/js/poncho-map-search.js"></script>
+    <script src="../src/js/poncho-map-helpers.js"></script>
+    <script src="../src/js/poncho-map-schema.js"></script>
+    <script src="../../gapi-sheet-data/gapi-sheet-data.js"></script>
+    <!-- / Script para debug -->
+    <title>Poncho Map — Template 14</title>
+</head>
+<body>
+
+  <div class="demo-nav container">
+    <ul class="demo-menu">
+      <li><a href="./">Inicio</a></li>
+    </ul>
+</div>
+<!-- 
+MAPA CON BUSCADOR FILTRO  
+
+COPIAR DESDE ACÁ…
+-->
+<div class="container">
+    <div class="row">
+        <div class="col-md-12">
+
+        <!-- PONCHO MAP SEARCH -->
+        <search class="m-b-1">
+            <form>
+                <div data-scope="poncho-map-search">
+                    <label class="sr-only" for="search">Buscar ubicaciones</label>
+                    <div class="input-group m-b-0 p-b-0 webform-component">
+                        <input 
+                            class="js-poncho-map-search__input form-control" 
+                            id="search" 
+                            list="js-poncho-map-search__list" 
+                            name="search" 
+                            autocomplete="true"
+                            spellcheck="true" 
+                            type="search"> 
+                        <datalist 
+                            class="js-poncho-map-search__list" 
+                            id="js-poncho-map-search__list">
+                        </datalist> 
+                        <span class="input-group-btn">
+                            <button 
+                                class="js-poncho-map-search__submit btn btn-primary" 
+                                type="submit">
+                                <i class="fa fa-search text-white"></i>
+                                <span class="sr-only">Buscar término</span>
+                            </button> 
+                        </span>
+                    </div>
+                    <div data-scope="poncho-map">
+                        <div 
+                            class="js-poncho-map__help small" 
+                            aria-live="polite"></div>
+                    </div>
+                </div>
+            </form>
+        </search>
+        <!-- / PONCHO MAP SEARCH -->
+
+        
+        </div>
+        <div class="col-md-12">
+        <!-- PONCHO MAP -->
+        <div class="poncho-map" data-scope="poncho-map">
+            <div
+                class="leaflet-container leaflet-touch leaflet-fade-anim 
+                    leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
+                id="map"
+                style="height: 700px; width: 100%;"
+                tabindex="0">
+            </div>
+        </div>
+        <!-- / PONCHO MAP -->
+        </div>
+    </div>
+</div>
+
+
+<!-- INCLUDE SCRIPTS -->
+<script src="https://www.argentina.gob.ar/sites/default/files/ponchotable/showdown.js"></script>
+<script src="https://www.argentina.gob.ar/profiles/argentinagobar/themes/argentinagobar/argentinagobar_theme/js/extensiones/showdown-extensions.js"></script>
+<script src="https://mapa-ign.argentina.gob.ar/js/leaflet/leaflet.js"></script>
+<script src="https://mapa-ign.argentina.gob.ar/js/leaflet/leaflet.markercluster.js"></script>
+<link href="https://mapa-ign.argentina.gob.ar/js/leaflet/leaflet.css" rel="stylesheet"/> 
+<link href="https://mapa-ign.argentina.gob.ar/js/leaflet/MarkerCluster.css" rel="stylesheet"/> 
+<link href="https://mapa-ign.argentina.gob.ar/js/leaflet/MarkerCluster.Default.css" rel="stylesheet"/> 
+<script src="/profiles/argentinagobar/themes/contrib/poncho/js/poncho.min.js"></script>
+<!-- / INCLUDE SCRIPTS -->
+
+<!-- SCRIPTS -->
+<script id="code_map">
+const _ENV = "develop";
+const conf = {
+    production: {
+        imagePath: "/sites/default/files/",
+        thumbnailPath: "/sites/default/files/",
+        iconPath: "/sites/default/files/",
+        spreadsheetKey :"1k8FWqXHiOoKtnWA2QZSWgaIBOghlImhMKaLiz8xoh7E",
+        sheetName: "dataset",
+        mapView: { lat: -25.68148542057519, lng: -54.44990515708924 },
+        mapZoom: 16
+    },
+    develop : {
+        imagePath: "./data/template-15/images/",
+        thumbnailPath: "./data/template-15/images/",
+        iconPath: "./data/template-15/images/",
+        spreadsheetKey :"1k8FWqXHiOoKtnWA2QZSWgaIBOghlImhMKaLiz8xoh7E",
+        sheetName: "dataset",
+        mapView: { lat: -25.68148542057519, lng: -54.44990515708924 },
+        mapZoom: 16
+    }
+};
+
+const { 
+    imagePath, 
+    thumbnailPath, 
+    iconPath, 
+    spreadsheetKey, 
+    sheetName, mapView, mapZoom} = conf[ _ENV ];
+
+var pm;
+
+/**
+ * Crea un divIcon personalizado para un marcador de mapa.
+ * Utiliza L.divIcon de Leaflet.js.
+ * @param {string} urlImagen URL de la imagen del marcador.
+ * @param {string} textoAlternativo Texto para accesibilidad (sr-only).
+ * @returns {L.divIcon | undefined} Un objeto divIcon de Leaflet o undefined 
+ * si faltan parámetros.
+ */
+function _divMarker(urlImagen, textoAlternativo, statusKey) {
+    // Comprueba que ambos parámetros sean strings no vacíos
+    if ([urlImagen, textoAlternativo].every(param => typeof param === "string" && param.trim() !== "")) {
+        const imgElement = new Image();
+        imgElement.src = urlImagen;
+        imgElement.loading = "lazy";
+        imgElement.alt = "";
+        imgElement.setAttribute("width", 34);
+        imgElement.setAttribute("height", 34);
+
+        // const srOnlySpan = document.createElement("span");
+        // srOnlySpan.className = "sr-only";
+        // srOnlySpan.textContent =  `${textoAlternativo}`;
+
+        const iconSpan = document.createElement("span");
+        iconSpan.className = "poncho-map__icon";
+        //iconSpan.appendChild(srOnlySpan);
+        iconSpan.appendChild(imgElement);
+
+        const containerDiv = document.createElement("div");
+        containerDiv.className = "poncho-map__icon-container";
+        containerDiv.appendChild(iconSpan);
+  
+
+        const icon = new L.divIcon({
+            html: containerDiv.outerHTML,
+            iconAnchor: [20, 40],
+            iconSize: [40, 40],
+            popupAnchor: [-3, -40]
+        });
+
+        return icon;
+    }
+}
+
+
+// Loader
+const loader = new PonchoMapLoader({scope: "poncho-map", cover_opacity: .3});
+loader.load();
+
+ // init
+(async() => {
+
+    const gapi = new GapiSheetData();
+    // fetch data
+    const googlesheet_data = await fetch_json( gapi.url(sheetName, spreadsheetKey)); 
+    const gapiData = gapi.json_data(googlesheet_data);
+
+    // map options
+    const options = {
+        summary: {
+            title: "Mapa del estado de las obras viales",
+            hidden: true
+        },
+        map_zoom: mapZoom,
+        map_view: Object.values(mapView),
+        scope: "poncho-map",
+        id: "id",
+        title: "nom-sitio",
+        tooltip: true,
+        template_markdown: true,
+        theme_map: "dark",
+        allowed_tags: ["*"],
+        template_innerhtml:true,
+        template_structure: {
+            header_visibility: {
+                "image-custom": "sr-only",
+                "descripcion-custom": "hidden",
+                "url-custom": "sr-only"
+            },
+            lead: {
+                key: "tipo", 
+                css: "text-arg-gris-intermedio border-bottom small fw-semibold m-t-0",
+            },
+            values: [
+                "image-custom", "descripcion-custom", "url-custom"
+            ],
+            mixing: [
+                {
+                    template: `{% '<img src="${imagePath}{{image}}" alt="image-alt" />' `
+                        + `if image != "" else "" %}`,
+                    key: "image-custom",
+                    header: "imagen"
+                },
+                {
+                    template: `{{descripcion}}`,
+                    key: "descripcion-custom",
+                    header: "Descripción"
+                },
+                {
+                    template: `{% '<a target="_blank" class="btn btn-primary" `
+                        + `href="{{url}}">Ir al sitio<span class="sr-only"> `
+                        + `web de {{nom-sitio}} (Abre en una nueva ventana)`
+                        + `</span></a>' if url != "" else "" %}`,
+                    key: "url-custom",
+                    header: "Sitio web"
+                }
+            ]
+        },
+        headers: gapiData.headers,
+        slider: true,
+        map_layers_default: "satelital",
+        hash: true,
+        fit_bounds_after_filter: true,
+                    tooltip_options:{
+                className: "leaflet-tooltip-own",
+                direction: "auto",
+                offset: [25, -18],
+                opacity: 1,
+                permanent: false,
+                sticky: false
+            },
+        tooltip_label: `<figure class="tooltip-figure">`
+            + `{% '<div class="image"><img class="tooltip-figure__image" `
+            + `width="150" src="${thumbnailPath}{{thumbnail}}?v=2" alt="{{thumbnail-alt}}" /></div>'`
+            + ` if thumbnail != '' else '' %} <figurecaption `
+            + `class="tooltip-figure__caption">{{nom-sitio}}` 
+            + `</figurecaption></figure>`,
+        marker(self, ele) {
+            const availableIcons = [
+                "alojamiento-turistico",
+                "centro-de-visitantes",
+                "prestador-turistico",
+                "servicios-gastronomicos"
+            ];
+            const { thumbnail, "nom-sitio":nombre, tipo } = ele;
+            const statusKey = true;
+            const slugifiedTipo = slugify(tipo);
+            if(!availableIcons.includes(slugifiedTipo)){
+                return "azul";
+            }
+            return _divMarker(
+                `${iconPath}${slugifiedTipo}.svg`, nombre, statusKey
+            );
+        },
+        open_maps: true,
+    };
+
+    // render map
+    pm = new PonchoMapFilter(gapiData.entries, options);
+    
+    // Buscador
+    const searchOptions = {
+        scope: "poncho-map-search", 
+        combobox: true,
+        text: "tramo",
+        open_maps:true,
+        placeholder: "Buscar por nombre",
+        search_fields: [
+            "nom-sitio", "tipo"
+        ] 
+    };
+    const pmSearch = new PonchoMapSearch(pm, searchOptions);
+    pm.render();
+    pmSearch.render();
+    loader.close();
+})();
+</script>
+<!-- / SCRIPTS -->
+
+
+<!-- SHOW CODE -->
+<div class="container">
+    <div class="row m-y-2">
+        <div class="col-md-12">
+            <div 
+                data-code-from="code_map" 
+                data-title="Código para el mapa">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- / SHOW CODE -->
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
+</body>
+</html>

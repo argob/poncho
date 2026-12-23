@@ -36,11 +36,8 @@
     <!-- / Script para debug -->
     <title>Poncho Map — Template</title>
     <link rel="stylesheet" href="./css/demo.css">
-            <script src="../../mapa-argentina/demo/js/demo.js"></script>
 </head>
-
 <body>
-
     <div class="demo-nav container">
         <ul class="demo-menu">
             <li><a href="./">Inicio</a></li>
@@ -63,6 +60,7 @@
 
     <div class="container-fluid">
         <div class="row">
+
             <div class="col-md-6">
                 <!-- PONCHO MAP SEARCH -->
                 <form>
@@ -85,13 +83,21 @@
                 <!-- / PONCHO MAP SEARCH -->
                 <!-- poncho map -->
                 <div class="poncho-map black" data-scope="uno">
-                <div
-                    class="leaflet-container leaflet-touch leaflet-fade-anim 
-                            leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
-                    id="map" 
-                    style="height: 600px" 
-                    tabindex="0">
+                    <div
+                        class="leaflet-container leaflet-touch leaflet-fade-anim 
+                                leaflet-grab leaflet-touch-drag leaflet-touch-zoom"
+                        id="map" 
+                        style="height: 600px" 
+                        tabindex="0">
+                    </div>
                 </div>
+
+                <!-- SHOW CODE -->
+                <div 
+                    data-code-from="code_map_1" 
+                    data-title="Código para el mapa 1">
+                </div>
+                <!-- / SHOW CODE -->
             </div>
             <!-- / poncho map -->
             <div data-code-from="code_map_1" class="m-y-1" data-title="Código para el mapa 1"></div>
@@ -113,8 +119,15 @@
                             </button>
                         </span>
                     </div>
-                    <div data-scope="dos" class="m-b-1">
-                        <div class="js-poncho-map__help small text-default"></div>
+                </form>
+                <!-- / PONCHO MAP SEARCH -->
+                <!-- PONCHO MAP -->
+                <div class="poncho-map grayscale" data-scope="dos">
+                    <div class="leaflet-container leaflet-touch leaflet-fade-anim 
+                                leaflet-grab leaflet-touch-drag leaflet-touch-zoom" 
+                        id="map2" 
+                        style="height: 600px;" 
+                        tabindex="0">
                     </div>
                 </div>
             </form>
@@ -133,7 +146,7 @@
             <div data-code-from="code_map_2" class="m-y-1" data-title="Código para el mapa 2"></div>
         </div>
     </div>
-    </div>
+
 
 <!-- SCRIPTS -->
 <script id="code_map_1">
@@ -199,7 +212,6 @@ var filter1;
 </script>
 
 <script id="code_map_2">
-
 function _divMarker(imageUrl, text) {
     if ([imageUrl, text].every(e => typeof e !== "string" || e.trim() === "")){
         return;
@@ -275,6 +287,16 @@ function _divMarker(imageUrl, text) {
 })();
 </script>
 <!-- / SCRIPTS -->
+
+
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
 </body>
 
 </html>

@@ -109,8 +109,6 @@ COPIAR DESDE ACÁ…
     </div>
 </div>
 <!-- / PONCHO MAP -->
- 
-<div data-code-from="example" class="m-y-2"></div>
 </div>
 </div>
 </div>
@@ -127,11 +125,11 @@ COPIAR DESDE ACÁ…
 
 
 <!-- SCRIPTS -->
-<script id="example">
+<script id="code_map">
     /**
      * Marker HTML con iconos Poncho, FontAwesome o similares.
      * 
-     * @autor Agustín Bouillet <bouilleta@jefatura.gob.ar>
+     * @autor Agustín Bouillet, bouilleta@jefatura.gob.ar
      * @see https://argob.github.io/poncho/identidad/iconos/
      * @see https://fontawesome.com/
      * @param {string} color Nombre de color Poncho
@@ -349,9 +347,28 @@ COPIAR DESDE ACÁ…
 
 })();
 </script>
-
-<script src="../../mapa-argentina/demo/js/demo.js"></script>
-
 <!-- / SCRIPTS -->
+
+
+<!-- SHOW CODE -->
+<div class="container">
+    <div class="row m-y-2">
+        <div class="col-md-12">
+            <div 
+                data-code-from="code_map" 
+                data-title="Código para el mapa">
+            </div>
+        </div>
+    </div>
+</div>
+<!-- / SHOW CODE -->
+<!-- CodeFrom -->
+<script src="https://cdn.jsdelivr.net/gh/agustinbouillet/code-from@release-1.x/src/js/code-from.js"></script>
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        new CodeFrom().render();
+    });
+</script>
+<!-- / CodeFrom -->
 </body>
 </html>
