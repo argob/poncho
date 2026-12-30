@@ -10064,13 +10064,13 @@ textarea {
 }
 
 label {
-  font-weight: 600;
-  color: #707070 !important;
+  font-weight: 400;
+  color: var(--arg-negro-900);
   margin-bottom: 10px !important;
   font-size: 0.88em !important;
 }
 label.control-label {
-  font-weight: 500;
+  font-weight: 400;
 }
 label.label-block {
   display: block;
@@ -10079,7 +10079,7 @@ label.label-block {
 legend {
   border-bottom: none;
   font-size: 0.88em;
-  font-weight: 500;
+  font-weight: 400;
   margin: 0;
 }
 
@@ -10089,7 +10089,7 @@ legend {
 
 .help-block {
   font-size: 0.77em;
-  color: #707070;
+  color: var(--arg-negro-900);
   margin: 0.5rem 0;
 }
 
@@ -10104,7 +10104,7 @@ footer {
 
 legend,
 legend p {
-  font-size: 0.77em;
+  font-size: 0.88em;
 }
 
 form > fieldset > legend {
@@ -18036,6 +18036,85 @@ Cuando un elemento en inferior al breakpoint los caret cambian el tamaño
 
 .radius-right-bottom-0 {
   border-bottom-right-radius: var(--radius-0);
+}
+
+:root {
+  --shadow-color: 0 0 0;
+  /* RGB negro puro */
+  /* xs: micro-elevación (inputs, chips, bordes suaves) */
+  --shadow-xs:
+      0px 1px 1px 0 rgb(var(--shadow-color) / 0.09);
+  /* sm: elevación baja (tarjetas en reposo, barras secundarias) */
+  --shadow-sm:
+    0px 1px 3px 0 rgb(var(--shadow-color) / 0.07),
+    0px 2px 6px 0 rgb(var(--shadow-color) / 0.09);
+  /* md: elevación media (hover en tarjetas, dropdowns, popovers) */
+  --shadow-md:
+    0px 1px 8px -1px rgb(var(--shadow-color) / 0.17),
+    0px 3px 8px -2px rgb(var(--shadow-color) / 0.2);
+  /* lg: elevación alta (drawers, menús flotantes grandes, alertas) */
+  --shadow-lg:
+    0px 4px 24px -4px rgb(var(--shadow-color) / 0.25),
+    0px 4px 8px -2px rgb(var(--shadow-color) / 0.15);
+  /* xlg: elevación máxima (modales principales, diálogos críticos) */
+  --shadow-xlg:
+    0px 15px 38px -8px rgb(var(--shadow-color) / 0.33),
+    0px 8px 16px -4px rgb(var(--shadow-color) / 0.17);
+}
+
+/* Clases base */
+.shadow-xs {
+  box-shadow: var(--shadow-xs);
+}
+
+.shadow-sm {
+  box-shadow: var(--shadow-sm);
+}
+
+.shadow-md {
+  box-shadow: var(--shadow-md);
+}
+
+.shadow-lg {
+  box-shadow: var(--shadow-lg);
+}
+
+.shadow-xlg {
+  box-shadow: var(--shadow-xlg);
+}
+
+.shadow-none {
+  box-shadow: none;
+}
+
+/* Transición opcional para elementos que cambian de nivel */
+.shadow-transition {
+  transition: box-shadow 180ms ease;
+}
+
+/* Variantes al hacer :hover */
+.hover\:shadow-xs:hover {
+  box-shadow: var(--shadow-xs);
+}
+
+.hover\:shadow-sm:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.hover\:shadow-md:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.hover\:shadow-lg:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.hover\:shadow-xlg:hover {
+  box-shadow: var(--shadow-xlg);
+}
+
+.hover\:shadow-none:hover {
+  box-shadow: none;
 }
 
 /* FORMULARIOS Y SELECT2 */
