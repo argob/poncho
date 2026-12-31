@@ -23,21 +23,14 @@ function appendAlternateJsonLink(url) {
 
 
 /**
- * Formatea un valor de fecha al formato DD/MM/AAAA en español.
+ * Formatea una fecha civil sin hora ni zona horaria como DD/MM/AAAA.
  *
- * @param {string|number|Date} value - Valor de fecha parseable por `new Date()`.
+ * @param {string} value - Fecha ISO en formato YYYY-MM-DD.
  * @returns {string} Fecha formateada, por ejemplo `"09/07/2026"`.
  */
 function formatDate(value){
     const [year, month, day] = String(value).split('-').map(Number);
-    const date = new Date(year, month - 1, day);
-    const format = date.toLocaleDateString('es-AR', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        timeZone: 'America/Argentina/Buenos_Aires'
-    });
-    return format; // "09/07/2026"
+    return `${String(day).padStart(2, '0')}/${String(month).padStart(2, '0')}/${year}`;
 }
 
 
